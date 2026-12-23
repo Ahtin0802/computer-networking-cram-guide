@@ -273,6 +273,27 @@ th {
   margin-top: 8px;
 }
 .kw-box strong { color: var(--green); }
+.topic-map {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+.topic-map strong { color: var(--primary); }
+.topic-chip {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.topic-chip:hover { background: var(--primary); color: #fff; }
 details {
   margin-top: 8px;
   border: 1px solid var(--border);
@@ -369,6 +390,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
     <a href="#sec-solved">HW4–6 代表題秒解</a>
     <a href="#sec-practice">自出模擬題</a>
     <a href="#sec-10min">考前10分鐘速記</a>
+    <a href="#sec-vocab">重點英文單字表</a>
   </nav>
 </header>
 
@@ -808,6 +830,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW4 Q1</span><span class="tag tag-must">IPv4 標頭與 TTL</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch4">4.4 IPv4 Datagram Format（無 options 固定 20B）</a><a class="topic-chip" href="#ch5">5.7 ICMP Time Exceeded (11/0)</a></div>
       <div class="prob-q">(a) 典型無 options 的 IPv4 datagram 標頭有幾 bytes？ (b) TTL 欄位的目的為何？路由器如何處理？</div>
       <p><span class="eye">題眼</span>：<code>without optional header field</code> → 固定 20 bytes；<code>TTL function at router</code> → 減 1、歸 0 丟棄回 ICMP。</p>
       <ol>
@@ -819,6 +842,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW4 Q2</span><span class="tag tag-must">CIDR 子網切割計算</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch4">4.5 CIDR 與可用主機數 2<sup>h</sup>-2</a><a class="topic-chip" href="#sec-traps">CIDR 由大到小切割 &amp; 邊界對齊</a></div>
       <div class="prob-q">給予前綴 <code>223.3.16.0/24</code>，切出 3 個子網：Subnet 1 需支援 120 個 interfaces，Subnet 2 與 3 各需支援 50 個 interfaces。寫出三個 <code>a.b.c.d/x</code> 位址。</div>
       <p><span class="eye">題眼</span>：<code>/24</code> 剩最後 8 bits (0–255)；需求 120、50、50 依大到小切。</p>
       <ol>
@@ -831,6 +855,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW4 Q3 &amp; Q4 &amp; Q5</span><span class="tag tag-must">Private IP・IPv6 Tunneling・SDN Match+Action</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch4">Q3 → 4.6 NAT 與 Private IP (10/8, 172.16/12, 192.168/16)</a><a class="topic-chip" href="#ch4">Q4 → 4.7 IPv6 Tunneling（視同 Link-layer）</a><a class="topic-chip" href="#ch4">Q5 → 4.8 Match+Action &amp; OpenFlow</a></div>
       <ul>
         <li><strong>HW4 Q3 (Private IP)</strong>：<span class="eye">題眼</span> <code>private network address in public Internet?</code><br>
         定義：僅在區域網路內部有效之位址（<code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>）。<strong>不應出現在公網 Internet</strong>，因為全球有成千上萬個私有網路重複使用相同位址（非 globally unique），公網路由器無法決定該轉送到哪一個內網，必須先經 NAT 轉換。</li>
@@ -850,6 +875,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW5 Q1 &amp; Q2 &amp; Q3</span><span class="tag tag-must">OSPF・BGP・SNMP 高頻簡答</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch5">Q1 → 5.4 OSPF Flood 全 AS</a><a class="topic-chip" href="#ch5">Q2 → 5.5 BGP Policy-based &amp; Hot Potato</a><a class="topic-chip" href="#ch5">Q3 → 5.7 SNMP over UDP 原因</a></div>
       <ul>
         <li><strong>HW5 Q1 (OSPF)</strong>：<code>True or False: OSPF sends link info only to directly attached neighbors?</code><br>
         <strong>False</strong>。OSPF 為 Link-State 協定，每台路由器會將自己的鏈路狀態廣播 (<strong>flood</strong>) 給<strong>整個 AS 內的所有其他路由器</strong>（讓大家都有完整拓樸以執行 Dijkstra），而非只送直連鄰居。</li>
@@ -863,6 +889,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW5 Q4</span><span class="tag tag-must">Dijkstra 演算法全步驟詳解</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch5">5.1 Dijkstra Link-State 演算法</a><a class="topic-chip" href="#sec-traps">Dijkstra 寫表 3 條鐵則</a></div>
       <div class="prob-q">從 Node 1 出發，用 Dijkstra 找出到所有其他節點的最短路徑（逐步展示）。</div>
       <div class="svg-wrap">
         <svg width="340" height="150" viewBox="0 0 340 150" aria-label="HW5 Q4 Graph">
@@ -917,6 +944,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW5 Q5</span><span class="tag tag-trap">DV 距離向量＋條件討論陷阱題</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch5">5.2 Bellman-Ford 方程式 &amp; Self-stopping</a><a class="topic-chip" href="#sec-traps">DV 兩大暗坑（繞道更短 &amp; 正整數下限 ≥1）</a></div>
       <div class="prob-q"><code>x</code> 僅有兩鄰居 <code>w, y</code>，鏈路成本 <code>c(x,w)=2, c(w,y)=2, c(x,y)=5</code>，已知 <code>D<sub>w</sub>(u)=5, D<sub>y</sub>(u)=6</code>，且所有鏈路成本為<strong>嚴格正整數</strong>。(a) 求 <code>x</code> 到 <code>w, y, u</code> 的 DV。(b) 討論 <code>c(x,w)</code> 或 <code>c(x,y)</code> 變化在何種條件下會觸發 <code>x</code> 通知鄰居到 <code>u</code> 的新最短成本？</div>
       <p><span class="eye">題眼</span>：① <code>D<sub>x</sub>(y)</code> 可繞 <code>w</code> 變 4（不是 5！）；② <code>strictly positive integer</code> 限制 <code>c'(x,y) ≥ 1</code>。</p>
       <ol>
@@ -942,6 +970,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW6 Q1 &amp; Q2 &amp; Q3</span><span class="tag tag-must">Link vs TCP・ARP・CSMA 必考觀念</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch6">Q1 → 6.1 Link vs End-to-End 可靠度</a><a class="topic-chip" href="#ch6">Q2 → 6.4 ARP Broadcast/Unicast</a><a class="topic-chip" href="#ch6">Q3 → 6.3 CSMA 傳播延遲碰撞</a></div>
       <ul>
         <li><strong>HW6 Q1 (Link Reliable vs. TCP)</strong>：<code>If all links provide reliable delivery, is TCP redundant?</code><br>
         <strong>No（不冗餘）</strong>。原因：① 鏈路層只保單跳傳送無誤，但封包在<strong>路由器 buffer overflow 會丟包</strong>；② 封包可能因動態路由改變而<strong>亂序到達 (out-of-order)</strong>；③ 路由器記憶體錯誤仍可能毀損資料。仍需 TCP 提供 <strong>End-to-End</strong> 可靠、依序交付。</li>
@@ -956,6 +985,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW6 Q4 &amp; Q5</span><span class="tag tag-must">CSMA/CD 機率 + CRC Mod-2 計算</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch6">Q4 → 6.3 Binary Exponential Backoff</a><a class="topic-chip" href="#ch6">Q5 → 6.2 CRC 編碼與 XOR 長除法</a><a class="topic-chip" href="#sec-traps">含 K=0 &amp; 補 r 個 0</a></div>
       <ul>
         <li><strong>HW6 Q4 (CSMA/CD 第 5 次碰撞選 <code>K=4</code> 機率)</strong>：<br>
         <span class="eye">題眼</span> <code>5th collision → m = 5</code> → 範圍 <code>{0, 1, ..., 2<sup>5</sup> - 1} = {0..31}</code> 共 32 個等機率整數 → <strong><code>P(K=4) = 1/32 = 0.03125</code></strong>。</li>
@@ -990,6 +1020,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW6 Q6</span><span class="tag tag-must">Slotted ALOHA 效率微分推導</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch6">6.3 Slotted ALOHA 效率 1/e ≈ 37%</a></div>
       <div class="prob-q">效率 <code>E(p) = Np(1-p)<sup>N-1</sup></code>。(a) 求最大化效率的 <code>p*</code>。(b) 令 <code>N → ∞</code> 求極限效率。</div>
       <ol>
         <li><strong>(a) 對 <code>p</code> 微分令等於 0</strong>：<br>
@@ -1009,6 +1040,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 1｜Ch 4</span><span class="tag tag-must">CIDR 子網切割 + LPM 查表</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch4">4.5 CIDR 切割公式</a><a class="topic-chip" href="#ch4">4.2 Longest Prefix Matching (LPM)</a></div>
       <div class="prob-q">
         (a) 某機構取得位址區塊 <code>198.51.100.0/24</code>，須切出 4 個子網：A 支援 100 台、B 支援 55 台、C 支援 25 台、D 支援 20 台主機，請寫出四個不重疊的 <code>a.b.c.d/x</code> 位址。<br>
         (b) 若路由器轉送表有四筆規則：<code>198.51.100.0/25 → Port 0</code>、<code>198.51.100.128/26 → Port 1</code>、<code>198.51.100.128/25 → Port 2</code>、<code>otherwise → Port 3</code>。目的 IP 為 <code>198.51.100.150</code> 會從哪個 Port 送出？
@@ -1028,6 +1060,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 2｜Ch 4</span><span class="tag tag-trap">NAT 封包改寫追蹤 + IPv6 設計</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch4">4.6 NAT 轉換表 &amp; End-to-End 爭議</a><a class="topic-chip" href="#ch4">4.7 IPv6 標頭精簡 3 大項目</a></div>
       <div class="prob-q">
         (a) 內網主機 <code>192.168.1.10</code> 使用 port <code>4200</code> 連線至外部網頁伺服器 <code>140.124.13.8:80</code>。NAT 路由器公網 IP 為 <code>203.66.1.5</code> 並配置外部 port <code>6001</code>。請寫出「去程離開 NAT 前/後」與「回程進入 NAT 前/後」的四組 <code>(Src IP:Port → Dst IP:Port)</code>，並簡述 NAT 為何被批評違反端到端原則。<br>
         (b) 列舉 IPv6 相較 IPv4 <strong>移除的 3 項標頭功能</strong>，並說明其設計目的。
@@ -1048,6 +1081,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 3｜Ch 5</span><span class="tag tag-must">Dijkstra 演算法 + Forwarding Table 建構</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch5">5.1 Dijkstra 演算法</a><a class="topic-chip" href="#sec-traps">Forwarding Table 往回追第一跳</a></div>
       <div class="prob-q">以下列無向加權圖，以 <code>u</code> 為起點執行 Dijkstra 演算法（完整填表），並寫出 <code>u</code> 的 <strong>Forwarding Table</strong>（Destination → Outgoing Link）。</div>
       <div class="svg-wrap">
         <svg width="340" height="145" viewBox="0 0 340 145" aria-label="Practice Q3 Graph">
@@ -1104,6 +1138,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 4｜Ch 5</span><span class="tag tag-trap">DV Count-to-Infinity + BGP Hot Potato</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch5">5.2 Count-to-Infinity 路由迴圈</a><a class="topic-chip" href="#ch5">5.5 BGP Hot Potato Routing</a></div>
       <div class="prob-q">
         (a) 三節點三角形網路 <code>x–y–z</code>，初始成本 <code>c(x,y)=3, c(y,z)=1, c(x,z)=30</code>，收斂後 <code>D<sub>y</sub>(x)=3</code>、<code>D<sub>z</sub>(x)=4</code> (經 <code>y</code>)。今 <code>c(x,y)</code> 突增為 <code>50</code>，請追蹤 <code>y</code> 與 <code>z</code> 之間前 4 次 DV 交換如何發生 Count-to-Infinity，並說明最後收斂值為何？<br>
         (b) AS2 內部路由器 <code>2d</code> 透過 iBGP 得知可經由兩個邊界路由器到外部前綴 <code>X</code>：經 <code>2a</code> 的 AS-PATH 為 <code>(AS1, AS4, AS3, X)</code>、內部 OSPF 成本為 <code>15</code>；經 <code>2c</code> 的 AS-PATH 為 <code>(AS3, X)</code>、內部 OSPF 成本為 <code>40</code>。依 <strong>Hot Potato Routing</strong>，<code>2d</code> 會選哪個 gateway？為何？
@@ -1124,6 +1159,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 5｜Ch 6</span><span class="tag tag-must">CRC 編碼驗錯 + CSMA/CD 等待時間</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch6">6.2 CRC 計算與餘數驗錯</a><a class="topic-chip" href="#ch6">6.3 Binary Exponential Backoff &amp; Bit Times</a></div>
       <div class="prob-q">
         (a) 已知 <code>D = 1010110</code>、<code>G = 1011</code>，求 <code>R</code> 與傳送位元串 <code>&lt;D, R&gt;</code>；若傳送時<strong>由右數來第 2 個 bit 翻轉</strong>，驗證接收端除以 <code>G</code> 的餘數是否偵測出錯誤。<br>
         (b) 在 <strong>100 Mbps</strong> Ethernet 中，某 NIC 在第 <strong>4</strong> 次碰撞後，選到 <code>K = 6</code> 的機率為何？實際等待時間為幾微秒 (<code>μs</code>)？
@@ -1142,6 +1178,7 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 6｜Ch 6</span><span class="tag tag-must">跨子網 IP/MAC 追蹤 + Switch 自學 + Web 全流程</span></div>
+      <div class="topic-map"><strong>對應重點：</strong><a class="topic-chip" href="#ch6">6.4 跨子網 IP 不變 / MAC 必換</a><a class="topic-chip" href="#ch6">6.5 Switch 自學與洪泛</a><a class="topic-chip" href="#ch6">6.6 Web 請求 5 步驟</a></div>
       <div class="prob-q">
         (a) 拓樸為 <code>Host A — Switch S1 — Router R — Switch S2 — Host B</code>（A 與 B 不同子網；R 左介面為 <code>IP_R1 / MAC_R1</code>，右介面為 <code>IP_R2 / MAC_R2</code>）。請填入封包在 <strong>鏈路 A→S1→R</strong> 與 <strong>鏈路 R→S2→B</strong> 上的 <code>(Src IP, Dst IP, Src MAC, Dst MAC)</code>；若 S1 的 switch table 原本為空，S1 收到 A 的 frame 後會做哪兩件事？<br>
         (b) 一台剛連上校園網路的新筆電（無 IP、ARP/DNS cache 皆空），使用者打開瀏覽器輸入 <code>www.ntut.edu.tw</code>，請依先後順序寫出關鍵的 5 個協定階段。
@@ -1242,6 +1279,94 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
             <li>Web 5 步：<strong>DHCP → ARP → DNS → TCP 3-way → HTTP</strong></li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6 ==================== -->
+  <section id="sec-vocab">
+    <h1 class="sec-title">六、重點英文單字與專有名詞對照表 <span class="muted">看懂英文考題題幹與寫出得分英文關鍵字</span></h1>
+
+    <div class="card full" style="margin-bottom:12px;">
+      <h3>Chapter 4｜Network Layer: Data Plane 核心字彙</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>縮寫 / 術語</th><th>英文全名</th><th>中文翻譯與考點提示</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Forwarding</strong></td><td>Packet Forwarding</td><td>轉送（Data plane，單台路由器局部動作，ns 等級硬體實作）</td></tr>
+            <tr><td><strong>Routing</strong></td><td>Packet Routing</td><td>路由（Control plane，全網端到端路徑規劃，ms 等級軟體實作）</td></tr>
+            <tr><td><strong>Best-Effort</strong></td><td>Best-Effort Service Model</td><td>盡力而為服務（對頻寬、掉包、順序、延遲皆<strong>無保證</strong>）</td></tr>
+            <tr><td><strong>LPM</strong></td><td>Longest Prefix Matching</td><td>最長前綴匹配（多個路由規則相符時選 prefix 最長者）</td></tr>
+            <tr><td><strong>TCAM</strong></td><td>Ternary Content Addressable Memory</td><td>三態內容定址記憶體（硬體 1 clock cycle 完成 LPM 查表）</td></tr>
+            <tr><td><strong>Switching Fabric</strong></td><td>Router Switching Fabric</td><td>交換結構（Memory / Bus / Interconnection Network 三類）</td></tr>
+            <tr><td><strong>HOL Blocking</strong></td><td>Head-of-the-Line Blocking</td><td>隊頭阻塞（Input queue 前端封包受阻，連帶擋住後方往空閒埠之封包）</td></tr>
+            <tr><td><strong>Tail Drop / ECN / RED</strong></td><td>Tail Drop / Explicit Congestion Notification / Random Early Detection</td><td>緩衝區丟棄/標記策略（Tail drop 丟新來封包；ECN/RED 主動標記壅塞）</td></tr>
+            <tr><td><strong>FCFS / RR / WFQ</strong></td><td>First-Come-First-Served / Round Robin / Weighted Fair Queueing</td><td>排程策略（先到先送 / 輪詢 / 加權公平佇列，保證權重比例 <code>w<sub>i</sub>/Σw<sub>j</sub></code>）</td></tr>
+            <tr><td><strong>TTL</strong></td><td>Time-To-Live</td><td>存活時間（IPv4 標頭欄位，每經路由器減 1，歸 0 丟棄防 routing loop）</td></tr>
+            <tr><td><strong>CIDR</strong></td><td>Classless InterDomain Routing</td><td>無類別域間路由（格式 <code>a.b.c.d/x</code>，可任意切割子網並支援路由聚合）</td></tr>
+            <tr><td><strong>DHCP</strong></td><td>Dynamic Host Configuration Protocol</td><td>動態主機設定協定（UDP 67/68；DORA 四步驟取得 IP/Mask/Gateway/DNS）</td></tr>
+            <tr><td><strong>NAT</strong></td><td>Network Address Translation</td><td>網路位址轉換（改寫 IP 與 Port 讓內網共用公網 IP；違反 end-to-end 原則）</td></tr>
+            <tr><td><strong>Private Address</strong></td><td>Private IP Address Space</td><td>私有位址（<code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>；非全域唯一，不可現於公網）</td></tr>
+            <tr><td><strong>Tunneling</strong></td><td>IPv6-over-IPv4 Tunneling</td><td>隧道技術（將 IPv6 datagram 封裝為 IPv4 payload；IPv6 視之為 link-layer）</td></tr>
+            <tr><td><strong>SDN / OpenFlow</strong></td><td>Software-Defined Networking / OpenFlow</td><td>軟體定義網路（Match+Action 跨層流表、遙控器集中計算下發）</td></tr>
+            <tr><td><strong>Middlebox / NFV</strong></td><td>Middlebox / Network Functions Virtualization</td><td>中間盒（NAT/防火牆/負載平衡器）/ 網路功能虛擬化</td></tr>
+            <tr><td><strong>End-to-End Argument</strong></td><td>End-to-End Principle</td><td>端到端原則（網路核心保持簡單，智慧與複雜度置於網路邊緣主機）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card full" style="margin-bottom:12px;">
+      <h3>Chapter 5｜Network Layer: Control Plane 核心字彙</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>縮寫 / 術語</th><th>英文全名</th><th>中文翻譯與考點提示</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LS</strong></td><td>Link-State Algorithm</td><td>鏈路狀態演算法（全域資訊、Flood 全網、各自跑 Dijkstra）</td></tr>
+            <tr><td><strong>DV</strong></td><td>Distance Vector Algorithm</td><td>距離向量演算法（分散式、只與直連鄰居交換、Bellman-Ford）</td></tr>
+            <tr><td><strong>Oscillation</strong></td><td>Route Oscillation</td><td>路由震盪（LS 鏈路成本隨即時流量變動時，路徑反覆切換）</td></tr>
+            <tr><td><strong>Count-to-Infinity</strong></td><td>Count-to-Infinity Problem</td><td>計數至無窮大（DV 遇鏈路斷線或成本暴增時，壞消息傳得慢產生迴圈）</td></tr>
+            <tr><td><strong>AS</strong></td><td>Autonomous System</td><td>自治系統（由單一組織管理的網路區域，解決規模與自主管理問題）</td></tr>
+            <tr><td><strong>Intra-AS / Inter-AS</strong></td><td>Intra-AS (IGP) / Inter-AS (EGP)</td><td>AS 內部路由（重效能，如 OSPF）/ AS 間路由（重政策，如 BGP）</td></tr>
+            <tr><td><strong>OSPF / LSA</strong></td><td>Open Shortest Path First / Link-State Advertisement</td><td>開放最短路徑優先（LS 協定、直接跑在 IP 上、Flood 全 AS、含認證）</td></tr>
+            <tr><td><strong>BGP</strong></td><td>Border Gateway Protocol</td><td>邊界閘道協定（Inter-AS 事實標準、Path Vector、走半永久 TCP）</td></tr>
+            <tr><td><strong>eBGP / iBGP</strong></td><td>External BGP / Internal BGP</td><td>外部 BGP（跨 AS 學外部前綴）/ 內部 BGP（AS 內傳遞外部可達性）</td></tr>
+            <tr><td><strong>Policy-based Routing</strong></td><td>Policy-based Routing</td><td>政策導向路由（BGP 依商業/管理政策選路，<strong>不保證選最短 AS-PATH</strong>）</td></tr>
+            <tr><td><strong>Hot Potato Routing</strong></td><td>Hot Potato Routing</td><td>燙手山芋路由（選 Intra-AS 內部成本最小的 gateway 盡快丟出自家 AS）</td></tr>
+            <tr><td><strong>Northbound / Southbound API</strong></td><td>Northbound / Southbound Interface</td><td>SDN 北向介面（接控制 App，REST/Intent）/ 南向介面（接交換器，OpenFlow）</td></tr>
+            <tr><td><strong>ICMP</strong></td><td>Internet Control Message Protocol</td><td>網際網路控制訊息協定（Ping 8/0 &amp; 0/0；Traceroute TTL=0 回 11/0、終點回 3/3）</td></tr>
+            <tr><td><strong>SNMP / MIB / Trap</strong></td><td>Simple Network Management Protocol / Management Information Base</td><td>簡易網路管理協定（走 <strong>UDP</strong>；輪詢讀寫 MIB 或設備主動發 Trap 告警）</td></tr>
+            <tr><td><strong>NETCONF / YANG</strong></td><td>Network Configuration Protocol / YANG</td><td>網路組態協定（XML RPC over TLS，支援跨設備 atomic-commit）與資料建模語言</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card full">
+      <h3>Chapter 6｜The Link Layer and LANs 核心字彙</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>縮寫 / 術語</th><th>英文全名</th><th>中文翻譯與考點提示</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Frame / NIC</strong></td><td>Link-Layer Frame / Network Interface Card</td><td>訊框（Layer-2 封包）/ 網路介面卡（實作 Link + Physical 層）</td></tr>
+            <tr><td><strong>Parity (1D / 2D)</strong></td><td>Parity Checking</td><td>同位元檢查（1D 僅偵測單 bit 錯；2D 可偵測並<strong>更正</strong>單 bit 錯）</td></tr>
+            <tr><td><strong>CRC</strong></td><td>Cyclic Redundancy Check</td><td>循環冗餘校驗（Mod-2 XOR 除法；偵測所有長度 &lt; r+1 bits 之 burst errors）</td></tr>
+            <tr><td><strong>MAC Protocol</strong></td><td>Multiple Access Protocol</td><td>多重存取協定（分 Channel Partitioning、Random Access、Taking Turns）</td></tr>
+            <tr><td><strong>TDMA / FDMA</strong></td><td>Time / Frequency Division Multiple Access</td><td>分時 / 分頻多重存取（高負載公平，低負載時閒置時槽/頻段浪費）</td></tr>
+            <tr><td><strong>Slotted / Pure ALOHA</strong></td><td>ALOHA Random Access</td><td>隨機存取始祖（N→∞ 最大效率：Slotted <strong>1/e ≈ 37%</strong>，Pure <strong>1/(2e) ≈ 18%</strong>）</td></tr>
+            <tr><td><strong>CSMA / CD / CA</strong></td><td>Carrier Sense Multiple Access / Collision Detection / Collision Avoidance</td><td>先聽後送（有線用 CD 邊送邊偵測；無線用 CA 避碰；CSMA 仍因傳播延遲碰撞）</td></tr>
+            <tr><td><strong>Propagation Delay</strong></td><td>Signal Propagation Delay</td><td>傳播延遲（訊號在通道傳遞時間，造成 CSMA 仍可能發生碰撞的主因）</td></tr>
+            <tr><td><strong>Exponential Backoff</strong></td><td>Binary Exponential Backoff</td><td>二進位指數退避（第 <code>m</code> 次碰撞隨機選 <code>K ∈ {0..2<sup>min(m,10)</sup>-1}</code> 等 <code>K·512</code> bit times）</td></tr>
+            <tr><td><strong>MAC Address</strong></td><td>Media Access Control Address</td><td>實體位址（48-bit 燒於 NIC ROM、平坦可攜；跨子網時每經 Router 必換）</td></tr>
+            <tr><td><strong>ARP</strong></td><td>Address Resolution Protocol</td><td>位址解析協定（同 LAN 內由 IP 查 MAC；Query <strong>Broadcast</strong>、Response <strong>Unicast</strong>）</td></tr>
+            <tr><td><strong>Preamble</strong></td><td>Ethernet Frame Preamble</td><td>前導碼（8 bytes：7×<code>10101010</code> + <code>10101011</code>，用於同步收發端時脈）</td></tr>
+            <tr><td><strong>Self-Learning</strong></td><td>Switch Self-Learning</td><td>交換器自學（記錄收到 frame 之 Src MAC 與進入埠；查 Dst MAC 決定轉送/過濾/洪泛）</td></tr>
+            <tr><td><strong>Flooding / Filtering</strong></td><td>Frame Flooding / Filtering</td><td>洪泛（表查無 Dst MAC 時往其他所有埠送）/ 過濾（目的在同一埠則丟棄）</td></tr>
+            <tr><td><strong>Collision / Broadcast Domain</strong></td><td>Collision Domain / Broadcast Domain</td><td>碰撞域（Switch 每埠獨立）/ 廣播域（Switch 不擋廣播；Router 與 VLAN 才隔離）</td></tr>
+            <tr><td><strong>VLAN / Trunk / 802.1Q</strong></td><td>Virtual LAN / Trunk Port / IEEE 802.1Q</td><td>虛擬區網（邏輯切廣播域；跨交換器走 Trunk port，插 4B 802.1Q Tag 含 12-bit VLAN ID）</td></tr>
+            <tr><td><strong>TOR / RoCE</strong></td><td>Top-of-Rack Switch / RDMA over Converged Ethernet</td><td>資料中心機架頂端交換器 / 乙太網遠端直接記憶體存取</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
