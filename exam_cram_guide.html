@@ -1100,8 +1100,8 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 1｜Ch 4</span><span class="tag tag-must">CIDR 子網切割 + LPM 查表</span></div>
       <div class="prob-q">
-        (a) 某機構取得位址區塊 <code>198.51.100.0/24</code>，須切出 4 個子網：A 支援 100 台、B 支援 55 台、C 支援 25 台、D 支援 20 台主機，請寫出四個不重疊的 <code>a.b.c.d/x</code> 位址。<br>
-        (b) 若路由器轉送表有四筆規則：<code>198.51.100.0/25 → Port 0</code>、<code>198.51.100.128/26 → Port 1</code>、<code>198.51.100.128/25 → Port 2</code>、<code>otherwise → Port 3</code>。目的 IP 為 <code>198.51.100.150</code> 會從哪個 Port 送出？
+        <div><strong>[EN]</strong> (a) An organization is assigned the address block <code>198.51.100.0/24</code> and needs to divide it into 4 subnets: Subnet A supporting up to 100 hosts, Subnet B up to 55 hosts, Subnet C up to 25 hosts, and Subnet D up to 20 hosts. Provide four non-overlapping network addresses (of the form <code>a.b.c.d/x</code>).<br>(b) Suppose a router's forwarding table has four entries: <code>198.51.100.0/25 → Port 0</code>, <code>198.51.100.128/26 → Port 1</code>, <code>198.51.100.128/25 → Port 2</code>, and <code>otherwise → Port 3</code>. Which output port will a datagram with destination IP <code>198.51.100.150</code> be forwarded to?</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> (a) 某機構取得位址區塊 <code>198.51.100.0/24</code>，須切出 4 個子網：A 支援 100 台、B 支援 55 台、C 支援 25 台、D 支援 20 台主機，請寫出四個不重疊的 <code>a.b.c.d/x</code> 位址。<br>(b) 若路由器轉送表有四筆規則：<code>198.51.100.0/25 → Port 0</code>、<code>198.51.100.128/26 → Port 1</code>、<code>198.51.100.128/25 → Port 2</code>、<code>otherwise → Port 3</code>。目的 IP 為 <code>198.51.100.150</code> 會從哪個 Port 送出？</div>
       </div>
       <details>
         <summary>查看詳解與給分點</summary>
@@ -1120,8 +1120,8 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 2｜Ch 4</span><span class="tag tag-trap">NAT 封包改寫追蹤 + IPv6 設計</span></div>
       <div class="prob-q">
-        (a) 內網主機 <code>192.168.1.10</code> 使用 port <code>4200</code> 連線至外部網頁伺服器 <code>140.124.13.8:80</code>。NAT 路由器公網 IP 為 <code>203.66.1.5</code> 並配置外部 port <code>6001</code>。請寫出「去程離開 NAT 前/後」與「回程進入 NAT 前/後」的四組 <code>(Src IP:Port → Dst IP:Port)</code>，並簡述 NAT 為何被批評違反端到端原則。<br>
-        (b) 列舉 IPv6 相較 IPv4 <strong>移除的 3 項標頭功能</strong>，並說明其設計目的。
+        <div><strong>[EN]</strong> (a) An internal host <code>192.168.1.10</code> using port <code>4200</code> connects to an external web server <code>140.124.13.8:80</code>. The NAT router has WAN IP <code>203.66.1.5</code> and assigns external port <code>6001</code>. Write the four <code>(Src IP:Port → Dst IP:Port)</code> tuples for outgoing (before/after NAT) and incoming (before/after NAT) packets, and briefly explain why NAT is criticized for violating the end-to-end argument.<br>(b) List the 3 header features removed in IPv6 compared to IPv4 and state the design purpose.</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> (a) 內網主機 <code>192.168.1.10</code> 使用 port <code>4200</code> 連線至外部網頁伺服器 <code>140.124.13.8:80</code>。NAT 路由器公網 IP 為 <code>203.66.1.5</code> 並配置外部 port <code>6001</code>。請寫出「去程離開 NAT 前/後」與「回程進入 NAT 前/後」的四組 <code>(Src IP:Port → Dst IP:Port)</code>，並簡述 NAT 為何被批評違反端到端原則。<br>(b) 列舉 IPv6 相較 IPv4 <strong>移除的 3 項標頭功能</strong>，並說明其設計目的。</div>
       </div>
       <details>
         <summary>查看詳解與給分點</summary>
@@ -1140,7 +1140,10 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 3｜Ch 5</span><span class="tag tag-must">Dijkstra 演算法 + Forwarding Table 建構</span></div>
-      <div class="prob-q">以下列無向加權圖，以 <code>u</code> 為起點執行 Dijkstra 演算法（完整填表），並寫出 <code>u</code> 的 <strong>Forwarding Table</strong>（Destination → Outgoing Link）。</div>
+      <div class="prob-q">
+        <div><strong>[EN]</strong> Using the undirected weighted graph below, run Dijkstra's link-state algorithm starting from node <code>u</code> (show the complete step-by-step table), and construct <code>u</code>'s <strong>forwarding table</strong> (Destination → Outgoing Link).</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> 以下列無向加權圖，以 <code>u</code> 為起點執行 Dijkstra 演算法（完整填表），並寫出 <code>u</code> 的 <strong>Forwarding Table</strong>（Destination → Outgoing Link）。</div>
+      </div>
       <div class="svg-wrap">
         <svg width="340" height="145" viewBox="0 0 340 145" aria-label="Practice Q3 Graph">
           <g stroke="#64748b" stroke-width="2" fill="none">
@@ -1198,8 +1201,8 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 4｜Ch 5</span><span class="tag tag-trap">DV Count-to-Infinity + BGP Hot Potato</span></div>
       <div class="prob-q">
-        (a) 三節點三角形網路 <code>x–y–z</code>，初始成本 <code>c(x,y)=3, c(y,z)=1, c(x,z)=30</code>，收斂後 <code>D<sub>y</sub>(x)=3</code>、<code>D<sub>z</sub>(x)=4</code> (經 <code>y</code>)。今 <code>c(x,y)</code> 突增為 <code>50</code>，請追蹤 <code>y</code> 與 <code>z</code> 之間前 4 次 DV 交換如何發生 Count-to-Infinity，並說明最後收斂值為何？<br>
-        (b) AS2 內部路由器 <code>2d</code> 透過 iBGP 得知可經由兩個邊界路由器到外部前綴 <code>X</code>：經 <code>2a</code> 的 AS-PATH 為 <code>(AS1, AS4, AS3, X)</code>、內部 OSPF 成本為 <code>15</code>；經 <code>2c</code> 的 AS-PATH 為 <code>(AS3, X)</code>、內部 OSPF 成本為 <code>40</code>。依 <strong>Hot Potato Routing</strong>，<code>2d</code> 會選哪個 gateway？為何？
+        <div><strong>[EN]</strong> (a) Consider a 3-node triangle network <code>x–y–z</code> with initial costs <code>c(x,y)=3, c(y,z)=1, c(x,z)=30</code>, converged at <code>D<sub>y</sub>(x)=3</code> and <code>D<sub>z</sub>(x)=4</code> (via <code>y</code>). Now suppose <code>c(x,y)</code> suddenly increases to <code>50</code>. Trace the first 4 DV exchanges between <code>y</code> and <code>z</code> illustrating the count-to-infinity problem, and state the final converged values.<br>(b) Router <code>2d</code> inside AS2 learns via iBGP that external prefix <code>X</code> is reachable via two gateways: via <code>2a</code> with AS-PATH <code>(AS1, AS4, AS3, X)</code> and intra-AS OSPF cost <code>15</code>; via <code>2c</code> with AS-PATH <code>(AS3, X)</code> and intra-AS OSPF cost <code>40</code>. Under <strong>hot potato routing</strong>, which gateway will <code>2d</code> choose and why?</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> (a) 三節點三角形網路 <code>x–y–z</code>，初始成本 <code>c(x,y)=3, c(y,z)=1, c(x,z)=30</code>，收斂後 <code>D<sub>y</sub>(x)=3</code>、<code>D<sub>z</sub>(x)=4</code> (經 <code>y</code>)。今 <code>c(x,y)</code> 突增為 <code>50</code>，請追蹤 <code>y</code> 與 <code>z</code> 之間前 4 次 DV 交換如何發生 Count-to-Infinity，並說明最後收斂值為何？<br>(b) AS2 內部路由器 <code>2d</code> 透過 iBGP 得知可經由兩個邊界路由器到外部前綴 <code>X</code>：經 <code>2a</code> 的 AS-PATH 為 <code>(AS1, AS4, AS3, X)</code>、內部 OSPF 成本為 <code>15</code>；經 <code>2c</code> 的 AS-PATH 為 <code>(AS3, X)</code>、內部 OSPF 成本為 <code>40</code>。依 <strong>Hot Potato Routing</strong>，<code>2d</code> 會選哪個 gateway？為何？</div>
       </div>
       <details>
         <summary>查看詳解與給分點</summary>
@@ -1219,8 +1222,8 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 5｜Ch 6</span><span class="tag tag-must">CRC 編碼驗錯 + CSMA/CD 等待時間</span></div>
       <div class="prob-q">
-        (a) 已知 <code>D = 1010110</code>、<code>G = 1011</code>，求 <code>R</code> 與傳送位元串 <code>&lt;D, R&gt;</code>；若傳送時<strong>由右數來第 2 個 bit 翻轉</strong>，驗證接收端除以 <code>G</code> 的餘數是否偵測出錯誤。<br>
-        (b) 在 <strong>100 Mbps</strong> Ethernet 中，某 NIC 在第 <strong>4</strong> 次碰撞後，選到 <code>K = 6</code> 的機率為何？實際等待時間為幾微秒 (<code>μs</code>)？
+        <div><strong>[EN]</strong> (a) Given <code>D = 1010110</code> and generator <code>G = 1011</code>, find the CRC bits <code>R</code> and the transmitted bit pattern <code>&lt;D, R&gt;</code>. If the 2nd bit from the right is flipped during transmission, verify whether the receiver detects the error by dividing by <code>G</code>.<br>(b) In a <strong>100 Mbps</strong> Ethernet, after the <strong>4th</strong> collision, what is the probability that a NIC chooses <code>K = 6</code>, and what is the corresponding backoff waiting time in microseconds (<code>μs</code>)?</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> (a) 已知 <code>D = 1010110</code>、<code>G = 1011</code>，求 <code>R</code> 與傳送位元串 <code>&lt;D, R&gt;</code>；若傳送時<strong>由右數來第 2 個 bit 翻轉</strong>，驗證接收端除以 <code>G</code> 的餘數是否偵測出錯誤。<br>(b) 在 <strong>100 Mbps</strong> Ethernet 中，某 NIC 在第 <strong>4</strong> 次碰撞後，選到 <code>K = 6</code> 的機率為何？實際等待時間為幾微秒 (<code>μs</code>)？</div>
       </div>
       <details>
         <summary>查看詳解與給分點</summary>
@@ -1238,8 +1241,8 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">模擬題 6｜Ch 6</span><span class="tag tag-must">跨子網 IP/MAC 追蹤 + Switch 自學 + Web 全流程</span></div>
       <div class="prob-q">
-        (a) 拓樸為 <code>Host A — Switch S1 — Router R — Switch S2 — Host B</code>（A 與 B 不同子網；R 左介面為 <code>IP_R1 / MAC_R1</code>，右介面為 <code>IP_R2 / MAC_R2</code>）。請填入封包在 <strong>鏈路 A→S1→R</strong> 與 <strong>鏈路 R→S2→B</strong> 上的 <code>(Src IP, Dst IP, Src MAC, Dst MAC)</code>；若 S1 的 switch table 原本為空，S1 收到 A 的 frame 後會做哪兩件事？<br>
-        (b) 一台剛連上校園網路的新筆電（無 IP、ARP/DNS cache 皆空），使用者打開瀏覽器輸入 <code>www.ntut.edu.tw</code>，請依先後順序寫出關鍵的 5 個協定階段。
+        <div><strong>[EN]</strong> (a) Consider the topology <code>Host A — Switch S1 — Router R — Switch S2 — Host B</code> (A and B are in different subnets; R's left interface is <code>IP_R1 / MAC_R1</code> and right interface is <code>IP_R2 / MAC_R2</code>). Specify <code>(Src IP, Dst IP, Src MAC, Dst MAC)</code> on link <code>A→S1→R</code> and link <code>R→S2→B</code>. If S1's switch table is initially empty, what two actions does S1 take upon receiving A's frame?<br>(b) A newly connected laptop on a campus network (no IP, empty ARP/DNS caches) opens a browser to request <code>www.ntut.edu.tw</code>. List the 5 key protocol stages in chronological order.</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> (a) 拓樸為 <code>Host A — Switch S1 — Router R — Switch S2 — Host B</code>（A 與 B 不同子網；R 左介面為 <code>IP_R1 / MAC_R1</code>，右介面為 <code>IP_R2 / MAC_R2</code>）。請填入封包在 <strong>鏈路 A→S1→R</strong> 與 <strong>鏈路 R→S2→B</strong> 上的 <code>(Src IP, Dst IP, Src MAC, Dst MAC)</code>；若 S1 的 switch table 原本為空，S1 收到 A 的 frame 後會做哪兩件事？<br>(b) 一台剛連上校園網路的新筆電（無 IP、ARP/DNS cache 皆空），使用者打開瀏覽器輸入 <code>www.ntut.edu.tw</code>，請依先後順序寫出關鍵的 5 個協定階段。</div>
       </div>
       <div class="svg-wrap">
         <svg width="350" height="72" viewBox="0 0 350 72" aria-label="Cross Subnet Diagram">
