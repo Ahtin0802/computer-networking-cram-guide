@@ -821,7 +821,10 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW4 Q1</span><span class="tag tag-must">IPv4 標頭與 TTL</span></div>
-      <div class="prob-q">(a) 典型無 options 的 IPv4 datagram 標頭有幾 bytes？ (b) TTL 欄位的目的為何？路由器如何處理？</div>
+      <div class="prob-q">
+        <div><strong>[EN]</strong> (a) How many bytes are there in the header field of a typical IPv4 datagram without optional header field? (b) What is the purpose of the time-to-live (TTL) field in the header of a IPv4 datagram? How does this field function when a IPv4 datagram is processed by a router?</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> (a) 一個沒有可選欄位（options）的典型 IPv4 資料報標頭共有幾個 bytes？ (b) IPv4 資料報標頭中的 TTL（Time-to-Live）欄位目的為何？當路由器處理 IPv4 資料報時，這個欄位如何運作？</div>
+      </div>
       <p><span class="eye">題眼</span>：<code>without optional header field</code> → 固定 20 bytes；<code>TTL function at router</code> → 減 1、歸 0 丟棄回 ICMP。</p>
       <ol>
         <li><strong>(a)</strong> <strong>20 bytes</strong>（5 行 × 32 bits = 160 bits）。</li>
@@ -833,7 +836,10 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW4 Q2</span><span class="tag tag-must">CIDR 子網切割計算</span></div>
-      <div class="prob-q">給予前綴 <code>223.3.16.0/24</code>，切出 3 個子網：Subnet 1 需支援 120 個 interfaces，Subnet 2 與 3 各需支援 50 個 interfaces。寫出三個 <code>a.b.c.d/x</code> 位址。</div>
+      <div class="prob-q">
+        <div><strong>[EN]</strong> Consider a router that interconnects three subnets: Subnet 1, Subnet 2, and Subnet 3. Suppose all of the interfaces in each of these three subnets are required to have the prefix <code>223.3.16.0/24</code>. Also suppose that Subnet 1 is required to support up to 120 interfaces, and Subnets 2 and 3 are each required to support up to 50 interfaces. Provide three network addresses (of the form <code>a.b.c.d/x</code>) that satisfy these constraints.</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> 考慮一台連接三個子網路（Subnet 1、Subnet 2、Subnet 3）的路由器。假設這三個子網路中的所有介面都必須具有前綴 <code>223.3.16.0/24</code>，且 Subnet 1 最多需支援 120 個介面，Subnet 2 與 Subnet 3 各最多需支援 50 個介面。請提供三個滿足上述條件的網路位址（格式為 <code>a.b.c.d/x</code>）。</div>
+      </div>
       <p><span class="eye">題眼</span>：<code>/24</code> 剩最後 8 bits (0–255)；需求 120、50、50 依大到小切。</p>
       <ol>
         <li><strong>Subnet 1 (120)</strong>：找 <code>2<sup>h</sup> - 2 ≥ 120</code> → <code>h = 7</code> (<code>128 - 2 = 126 ≥ 120</code>) → 遮罩 <code>32 - 7 = /25</code> → <code>223.3.16.0/25</code>（範圍 <code>.0 ~ .127</code>）。</li>
@@ -846,6 +852,14 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW4 Q3 &amp; Q4 &amp; Q5</span><span class="tag tag-must">Private IP・IPv6 Tunneling・SDN Match+Action</span></div>
+      <div class="prob-q">
+        <div><strong>Q3 [EN]</strong> What is a private network address? Should a datagram with a private network address ever be present in the larger public Internet, why or why not?</div>
+        <div class="muted" style="margin-top:2px;margin-bottom:6px;font-weight:400;"><strong>Q3 [中]</strong> 什麼是私有網路位址（private network address）？帶有私有網路位址的資料報是否應該出現在廣大的公共網際網路（public Internet）中？為什麼？</div>
+        <div><strong>Q4 [EN]</strong> (a) Explain the tunneling technique used for the IPv4-to-IPv6 transition. (b) Do you agree with the following statement: when IPv6 tunnels through IPv4 router, IPv6 treats the IPv4 tunnels a link-layer protocols?</div>
+        <div class="muted" style="margin-top:2px;margin-bottom:6px;font-weight:400;"><strong>Q4 [中]</strong> (a) 解釋用於 IPv4 到 IPv6 過渡的隧道（tunneling）技術。(b) 你是否同意以下敘述：當 IPv6 透過 IPv4 路由器進行隧道傳輸時，IPv6 會將該 IPv4 隧道視為鏈路層（link-layer）協定？</div>
+        <div><strong>Q5 [EN]</strong> What is the meaning of “match plus action” operation of a router or switch? In the case of destination-based forwarding packet switch, what is matched and what is the action taken? In the case of an SDN, name 2 fields that can be matched and 2 actions that can be taken.</div>
+        <div class="muted" style="margin-top:2px;font-weight:400;"><strong>Q5 [中]</strong> 路由器或交換器的「比對加動作（match plus action）」運作是什麼意思？在傳統目的地位址轉送（destination-based forwarding）的封包交換器中，比對什麼、採取什麼動作？在 SDN 中，請舉出 2 個可被比對的欄位以及 2 種可採取的動作。</div>
+      </div>
       <ul>
         <li><strong>HW4 Q3 (Private IP)</strong>：<span class="eye">題眼</span> <code>private network address in public Internet?</code><br>
         定義：僅在區域網路內部有效之位址（<code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>）。<strong>不應出現在公網 Internet</strong>，因為全球有成千上萬個私有網路重複使用相同位址（非 globally unique），公網路由器無法決定該轉送到哪一個內網，必須先經 NAT 轉換。</li>
@@ -872,6 +886,14 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW5 Q1 &amp; Q2 &amp; Q3</span><span class="tag tag-must">OSPF・BGP・SNMP 高頻簡答</span></div>
+      <div class="prob-q">
+        <div><strong>Q1 [EN]</strong> True or false: When an OSPF router sends its link information, it is sent only to those nodes directly attached neighbors. Explain the reason.</div>
+        <div class="muted" style="margin-top:2px;margin-bottom:6px;font-weight:400;"><strong>Q1 [中]</strong> 是非題：當 OSPF 路由器發送其鏈路資訊時，它只會發送給直接相連的鄰居節點。請說明原因。</div>
+        <div><strong>Q2 [EN]</strong> Will a BGP router always choose the loop-free route with the shortest AS path length? State your reason.</div>
+        <div class="muted" style="margin-top:2px;margin-bottom:6px;font-weight:400;"><strong>Q2 [中]</strong> BGP 路由器是否總是會選擇無迴圈且 AS 路徑（AS path）長度最短的路徑？請說明原因。</div>
+        <div><strong>Q3 [EN]</strong> It is preferable to send SNMP messages in unreliable UDP datagram. Why do you think the designers of SNMP chose UDP rather than TCP as the transport protocol of choice for SNMP?</div>
+        <div class="muted" style="margin-top:2px;font-weight:400;"><strong>Q3 [中]</strong> SNMP 訊息較適合透過不可靠的 UDP 資料報傳送。你認為為什麼 SNMP 的設計者選擇 UDP 而不是 TCP 作為傳輸層協定？</div>
+      </div>
       <ul>
         <li><strong>HW5 Q1 (OSPF)</strong>：<code>True or False: OSPF sends link info only to directly attached neighbors?</code><br>
         <strong>False</strong>。OSPF 為 Link-State 協定，每台路由器會將自己的鏈路狀態廣播 (<strong>flood</strong>) 給<strong>整個 AS 內的所有其他路由器</strong>（讓大家都有完整拓樸以執行 Dijkstra），而非只送直連鄰居。</li>
@@ -892,7 +914,10 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW5 Q4</span><span class="tag tag-must">Dijkstra 演算法全步驟詳解</span></div>
-      <div class="prob-q">從 Node 1 出發，用 Dijkstra 找出到所有其他節點的最短路徑（逐步展示）。</div>
+      <div class="prob-q">
+        <div><strong>[EN]</strong> Use the Dijkstra's link-state algorithm to find the least-cost paths from Node 1 to all other nodes of the following graph. The number above each link is the associated cost of the link. <strong>Show your results step by step.</strong></div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> 使用 Dijkstra 鏈路狀態演算法，找出下圖中從 Node 1 到所有其他節點的最低成本路徑（每條鏈路旁的數字代表該鏈路成本），請<strong>逐步列出計算結果</strong>。</div>
+      </div>
       <div class="svg-wrap">
         <svg width="340" height="150" viewBox="0 0 340 150" aria-label="HW5 Q4 Graph">
           <g stroke="#64748b" stroke-width="2" fill="none">
@@ -947,7 +972,10 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW5 Q5</span><span class="tag tag-trap">DV 距離向量＋條件討論陷阱題</span></div>
-      <div class="prob-q"><code>x</code> 僅有兩鄰居 <code>w, y</code>，鏈路成本 <code>c(x,w)=2, c(w,y)=2, c(x,y)=5</code>，已知 <code>D<sub>w</sub>(u)=5, D<sub>y</sub>(u)=6</code>，且所有鏈路成本為<strong>嚴格正整數</strong>。(a) 求 <code>x</code> 到 <code>w, y, u</code> 的 DV。(b) 討論 <code>c(x,w)</code> 或 <code>c(x,y)</code> 變化在何種條件下會觸發 <code>x</code> 通知鄰居到 <code>u</code> 的新最短成本？</div>
+      <div class="prob-q">
+        <div><strong>[EN]</strong> Consider the network fragment shown below (<code>c(x,w)=2, c(w,y)=2, c(x,y)=5</code>). <code>x</code> has only two attached neighbors, <code>w</code> and <code>y</code>. <code>w</code> has a minimum-cost path to destination <code>u</code> (not shown) of 5, and <code>y</code> has a minimum-cost path to <code>u</code> of 6. The complete paths from <code>w</code> and <code>y</code> to <code>u</code> (and between <code>w</code> and <code>y</code>) are not shown. Assume all link costs have strictly positive integer values.<br>a. Give <code>x</code>’s distance vector for destinations <code>w</code>, <code>y</code> and <code>u</code>.<br>b. Discuss the condition where a link-cost change for either <code>c(x,w)</code> or <code>c(x,y)</code> will trigger <code>x</code> to inform its neighbors of a new minimum-cost path to <code>u</code> after executing the distance-vector algorithm.</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> 考慮下述網路片段（圖中鏈路成本 <code>c(x,w)=2, c(w,y)=2, c(x,y)=5</code>）：<code>x</code> 僅有兩個直連鄰居 <code>w</code> 與 <code>y</code>。已知 <code>w</code> 到目的地 <code>u</code> 的最小成本為 5，<code>y</code> 到 <code>u</code> 的最小成本為 6。假設所有鏈路成本皆為<strong>嚴格正整數</strong>。(a) 寫出 <code>x</code> 對目的地 <code>w</code>、<code>y</code>、<code>u</code> 的距離向量。(b) 討論當 <code>c(x,w)</code> 或 <code>c(x,y)</code> 發生變化時，在何種條件下會觸發 <code>x</code> 執行 DV 演算法後通知鄰居到 <code>u</code> 的新最小成本路徑。</div>
+      </div>
       <p><span class="eye">題眼</span>：① <code>D<sub>x</sub>(y)</code> 可繞 <code>w</code> 變 4（不是 5！）；② <code>strictly positive integer</code> 限制 <code>c'(x,y) ≥ 1</code>。</p>
       <ol>
         <li><strong>(a) 計算 DV</strong>：
@@ -973,6 +1001,14 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW6 Q1 &amp; Q2 &amp; Q3</span><span class="tag tag-must">Link vs TCP・ARP・CSMA 必考觀念</span></div>
+      <div class="prob-q">
+        <div><strong>Q1 [EN]</strong> If all the links in the Internet were to provide reliable delivery service, would the TCP reliable delivery service be redundant? Why or why not?</div>
+        <div class="muted" style="margin-top:2px;margin-bottom:6px;font-weight:400;"><strong>Q1 [中]</strong> 如果網際網路中的所有鏈路都提供可靠傳輸服務，TCP 的可靠傳輸服務是否就變成多餘的了？為什麼？</div>
+        <div><strong>Q2 [EN]</strong> Why is an ARP query sent within a broadcast frame? Why is an ARP response sent within a frame with a specific destination MAC address?</div>
+        <div class="muted" style="margin-top:2px;margin-bottom:6px;font-weight:400;"><strong>Q2 [中]</strong> 為什麼 ARP 查詢（query）是用廣播訊框（broadcast frame）發送？為什麼 ARP 回應（response）卻是用帶有特定目的 MAC 位址的訊框發送？</div>
+        <div><strong>Q3 [EN]</strong> Explain the reason that collision may still occur in CSMA, even if all nodes perform carrier sensing before transmission.</div>
+        <div class="muted" style="margin-top:2px;font-weight:400;"><strong>Q3 [中]</strong> 解釋為什麼在 CSMA 中，即使所有節點在傳送前都有進行載波偵測（carrier sensing），碰撞（collision）仍然可能發生。</div>
+      </div>
       <ul>
         <li><strong>HW6 Q1 (Link Reliable vs. TCP)</strong>：<code>If all links provide reliable delivery, is TCP redundant?</code><br>
         <strong>No（不冗餘）</strong>。原因：① 鏈路層只保單跳傳送無誤，但封包在<strong>路由器 buffer overflow 會丟包</strong>；② 封包可能因動態路由改變而<strong>亂序到達 (out-of-order)</strong>；③ 路由器記憶體錯誤仍可能毀損資料。仍需 TCP 提供 <strong>End-to-End</strong> 可靠、依序交付。</li>
@@ -994,6 +1030,12 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW6 Q4 &amp; Q5</span><span class="tag tag-must">CSMA/CD 機率 + CRC Mod-2 計算</span></div>
+      <div class="prob-q">
+        <div><strong>Q4 [EN]</strong> In CSMA/CD, after the fifth collision, what is the probability that a node chooses <code>K = 4</code>?</div>
+        <div class="muted" style="margin-top:2px;margin-bottom:6px;font-weight:400;"><strong>Q4 [中]</strong> 在 CSMA/CD 中，第 5 次碰撞後，節點選到 <code>K = 4</code> 的機率是多少？</div>
+        <div><strong>Q5 [EN]</strong> Consider the CRC code. If the generator, <code>G=1001</code>, and suppose that <code>D</code> has the value of <code>11010111011</code>. What is the value of <code>R=?</code> What is the actual bit pattern sent by the transmitter?</div>
+        <div class="muted" style="margin-top:2px;font-weight:400;"><strong>Q5 [中]</strong> 考慮 CRC 編碼。若生成器 <code>G = 1001</code>，資料 <code>D = 11010111011</code>，則餘數 <code>R</code> 為何？發送端實際傳送的位元串為何？</div>
+      </div>
       <ul>
         <li><strong>HW6 Q4 (CSMA/CD 第 5 次碰撞選 <code>K=4</code> 機率)</strong>：<br>
         <span class="eye">題眼</span> <code>5th collision → m = 5</code> → 範圍 <code>{0, 1, ..., 2<sup>5</sup> - 1} = {0..31}</code> 共 32 個等機率整數 → <strong><code>P(K=4) = 1/32 = 0.03125</code></strong>。</li>
@@ -1034,7 +1076,10 @@ svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 
     <div class="prob-card">
       <div class="prob-head"><span class="tag tag-ch">HW6 Q6</span><span class="tag tag-must">Slotted ALOHA 效率微分推導</span></div>
-      <div class="prob-q">效率 <code>E(p) = Np(1-p)<sup>N-1</sup></code>。(a) 求最大化效率的 <code>p*</code>。(b) 令 <code>N → ∞</code> 求極限效率。</div>
+      <div class="prob-q">
+        <div><strong>[EN]</strong> In the textbook, an outline of the derivation of the efficiency of slotted ALOHA is provided. In this problem, let’s complete the derivation.<br>a. Recall that when there are <code>N</code> active nodes, the efficiency of slotted ALOHA is <code>Np(1 - p)<sup>N-1</sup></code>. Find the value of <code>p</code> that maximizes this expression.<br>b. Using the value of <code>p</code> found in (a), find the efficiency of slotted ALOHA by letting <code>N</code> approach infinity. Hint: <code>(1 - 1/N)<sup>N</sup></code> approaches <code>1/e</code> as <code>N</code> approaches infinity.</div>
+        <div class="muted" style="margin-top:4px;font-weight:400;"><strong>[中]</strong> 課本提供了 Slotted ALOHA 效率推導的大綱，本題請完成推導：(a) 當有 <code>N</code> 個活躍節點時，Slotted ALOHA 效率為 <code>Np(1-p)<sup>N-1</sup></code>，求最大化此式的 <code>p</code> 值。(b) 利用 (a) 求得的 <code>p</code> 值，令 <code>N → ∞</code> 求 Slotted ALOHA 的極限效率（提示：當 <code>N → ∞</code> 時，<code>(1-1/N)<sup>N</sup> → 1/e</code>）。</div>
+      </div>
       <ol>
         <li><strong>(a) 對 <code>p</code> 微分令等於 0</strong>：<br>
         <code>dE/dp = N [ (1-p)<sup>N-1</sup> - p(N-1)(1-p)<sup>N-2</sup> ] = N(1-p)<sup>N-2</sup> [ 1 - p - (N-1)p ] = N(1-p)<sup>N-2</sup>(1 - Np) = 0</code><br>
