@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>計算機網路 Ch4–Ch6 考前衝刺複習指南</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f0f3f9;
+  --text: #1a202c;
+  --muted: #526075;
+  --border: #dfe5f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --code-bg: #eef2f8;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f141e;
+  --surface: #171f2e;
+  --surface-alt: #1f293d;
+  --text: #edf2f7;
+  --muted: #9aa7bd;
+  --border: #2a364d;
+  --primary: #60a5fa;
+  --primary-soft: rgba(96, 165, 250, 0.14);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --purple: #c084fc;
+  --purple-soft: rgba(192, 132, 252, 0.14);
+  --code-bg: #233047;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  -webkit-text-size-adjust: 100%;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.header-top {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 14px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.brand {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.controls { display: flex; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+nav {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 4px 12px 9px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-alt);
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+nav a:hover, nav a.active {
+  background: var(--primary);
+  color: #fff;
+}
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 14px 64px;
+}
+section { scroll-margin-top: 96px; margin-bottom: 28px; }
+h1.sec-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-left: 5px solid var(--primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+h2.ch-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 18px 0 10px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  scroll-margin-top: 96px;
+}
+h3 { font-size: 0.96rem; margin: 0 0 6px; font-weight: 700; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  box-shadow: var(--shadow);
+}
+.card.full { grid-column: 1 / -1; }
+ul, ol { margin: 4px 0 6px; padding-left: 19px; }
+li { margin-bottom: 4px; }
+p { margin: 4px 0 8px; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--text);
+}
+pre {
+  background: var(--code-bg);
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 6px 0;
+}
+.formula {
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-weight: 700;
+  margin: 7px 0;
+  font-size: 0.92rem;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.tag-must { background: var(--red-soft); color: var(--red); border: 1px solid rgba(220,38,38,0.28); }
+.tag-trap { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180,83,9,0.28); }
+.tag-deduct { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(124,58,237,0.28); }
+.tag-tip { background: var(--green-soft); color: var(--green); border: 1px solid rgba(5,150,105,0.28); }
+.tag-ch { background: var(--primary-soft); color: var(--primary); }
+.table-wrap { overflow-x: auto; margin: 8px 0; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  min-width: 440px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.trap-card {
+  border-left: 4px solid var(--amber);
+}
+.trap-card.must { border-left-color: var(--red); }
+.trap-card.tip { border-left-color: var(--green); }
+.prob-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.prob-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.prob-q {
+  background: var(--surface-alt);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin: 6px 0 9px;
+}
+.eye {
+  color: var(--red);
+  font-weight: 700;
+}
+.kw-box {
+  background: var(--green-soft);
+  border: 1px dashed rgba(5, 150, 105, 0.4);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.87rem;
+  margin-top: 8px;
+}
+.kw-box strong { color: var(--green); }
+details {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--surface-alt);
+}
+details[open] { background: var(--surface); }
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+summary::after { content: "▼ 展開詳解"; font-size: 0.78rem; }
+details[open] summary::after { content: "▲ 收合詳解"; }
+.cram-box {
+  background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+}
+.cram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.cram-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.cram-item h4 {
+  margin: 0 0 5px;
+  font-size: 0.9rem;
+  color: var(--primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+.svg-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+  overflow-x: auto;
+}
+svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+}
+.scope-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+.muted { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 640px) {
+  html { font-size: 14.5px; }
+  .grid { grid-template-columns: 1fr; }
+  .card, .prob-card { padding: 12px; }
+  h1.sec-title { font-size: 1.12rem; }
+}
+@media print {
+  header, .controls { display: none !important; }
+  details { border: none; }
+  details:not([open]) > *:not(summary) { display: block !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="brand">計算機網路 考前衝刺指南 <span>Ch4–Ch6 / HW4–HW6</span></div>
+    <div class="controls">
+      <button class="btn" id="toggleAllBtn" type="button">展開全部模擬詳解</button>
+      <button class="btn" id="themeBtn" type="button">深色模式</button>
+    </div>
+  </div>
+  <nav id="topNav">
+    <a href="#sec-core">核心考點</a>
+    <a href="#ch4">Ch4 Data Plane</a>
+    <a href="#ch5">Ch5 Control Plane</a>
+    <a href="#ch6">Ch6 Link &amp; LANs</a>
+    <a href="#sec-traps">陷阱與口訣</a>
+    <a href="#sec-solved">HW4–6 代表題秒解</a>
+    <a href="#sec-practice">自出模擬題</a>
+    <a href="#sec-10min">考前10分鐘速記</a>
+  </nav>
+</header>
+
+<main>
+  <div class="scope-bar">
+    <div class="scope-pill"><strong>教材</strong>：Kurose &amp; Ross 8e (教授編修版)</div>
+    <div class="scope-pill"><strong>涵蓋範圍</strong>：Ch4 Data Plane・Ch5 Control Plane・Ch6 Link Layer &amp; LANs</div>
+    <div class="scope-pill"><strong>教授刪減提示</strong>：Ch4 刪去 IPv4 Fragmentation 計算；Ch6 刪去 MPLS；Ch5 ODL/ONOS/SNMP/NETCONF 標註 Briefly</div>
+  </div>
+
+  <!-- ==================== SECTION 1 ==================== -->
+  <section id="sec-core">
+    <h1 class="sec-title">一、核心考點總整理 <span class="muted">依章節彙整必背定義・公式・觀念差異</span></h1>
+
+    <!-- CHAPTER 4 -->
+    <h2 class="ch-title" id="ch4">Chapter 4｜Network Layer: Data Plane</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>4.1 Forwarding vs. Routing &amp; 雙平面架構</h3>
+        <ul>
+          <li><strong>Forwarding (Data Plane)</strong>：單一路由器局部動作，將封包由 input port 移至對應 output port；硬體實作，速度為 <strong>nanosecond (ns)</strong> 等級。</li>
+          <li><strong>Routing (Control Plane)</strong>：全網邏輯，決定端到端路徑並產生轉送表；軟體實作，速度為 <strong>millisecond (ms)</strong> 等級。</li>
+          <li><strong>Control Plane 兩種架構</strong>：
+            <ul>
+              <li><strong>Per-router control</strong>（傳統）：每台路由器各自跑路由演算法（OSPF/BGP）互動。</li>
+              <li><strong>SDN (Software-Defined Networking)</strong>：遠端邏輯集中式 Controller 計算並安裝 flow table 至各路由器 CA (Control Agent)。</li>
+            </ul>
+          </li>
+          <li><strong>Internet Best-Effort Service Model</strong>：對頻寬 (bandwidth)、掉包 (loss)、順序 (order)、延遲/時間 (timing) <strong>皆無保證</strong>。成功原因：機制極簡、頻寬充足、CDN 分散式服務、端點彈性壅塞控制。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4.2 Router 內部結構、LPM 與 Switching Fabric</h3>
+        <ul>
+          <li><strong>Input Port</strong>：Line termination (Physical) → Link layer → Lookup / Forwarding / Queueing（目標：line speed）。</li>
+          <li><strong>Longest Prefix Matching (LPM)</strong>：查表時若有多個 prefix 符合目的 IP，選<strong>最長相符前綴</strong>；硬體用 <strong>TCAM (Ternary Content Addressable Memory)</strong>，不論表多大皆 <strong>1 clock cycle</strong> 查出。</li>
+          <li><strong>三種 Switching Fabric</strong>（理想速率 <code>NR</code>）：
+            <ol>
+              <li><strong>Via Memory</strong>：CPU 控制，經過系統匯流排 <strong>2 次</strong>，受記憶體頻寬限制。</li>
+              <li><strong>Via Bus</strong>：經共享匯流排，受 bus contention 限制（單一時間僅一封包）。</li>
+              <li><strong>Via Interconnection Network (Crossbar / Clos / Multistage)</strong>：克服匯流排瓶頸，可將 datagram 切為固定長度 cells 平行交換並支援多 switching planes 擴充。</li>
+            </ol>
+          </li>
+          <li><strong>Input Queueing → HOL (Head-of-the-Line) Blocking</strong>：佇列最前端封包因目的 output port 競爭被擋住，連帶阻擋後方要往其他空閒 output port 的封包。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4.3 Output Queueing、Buffer Sizing 與排程</h3>
+        <ul>
+          <li><strong>Output Queueing</strong>：當 fabric 到達速率超過輸出鏈路速率 <code>R</code> 時排隊；buffer 滿則丟包。</li>
+          <li><strong>Buffer Sizing 公式</strong>：
+            <div class="formula">傳統 RFC 3439：B = RTT × C &nbsp;&nbsp;|&nbsp;&nbsp; N 條獨立 TCP 流：B = (RTT × C) / √N</div>
+          </li>
+          <li><strong>Buffer Management</strong>：Drop policy（<strong>Tail drop</strong> 丟新來的、Priority drop）；Marking（<strong>ECN</strong>、<strong>RED</strong> 主動標記壅塞）。</li>
+          <li><strong>Packet Scheduling 四種策略</strong>：
+            <ul>
+              <li><strong>FCFS (FIFO)</strong>：先到先送。</li>
+              <li><strong>Priority</strong>：高優先權佇列有封包就先送（同級內 FCFS；non-preemptive）。</li>
+              <li><strong>Round Robin (RR)</strong>：輪流從各非空類別佇列各送一個完整封包。</li>
+              <li><strong>Weighted Fair Queueing (WFQ)</strong>：廣義 RR，類別 <code>i</code> 依權重 <code>w<sub>i</sub></code> 保證最小頻寬比例 <code>w<sub>i</sub> / Σw<sub>j</sub></code>。</li>
+            </ul>
+          </li>
+          <li><strong>Network Neutrality (2015 FCC 三原則)</strong>：No blocking、No throttling、No paid prioritization。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4.4 IPv4 Datagram Format <span class="tag tag-must">HW4 Q1</span></h3>
+        <ul>
+          <li><strong>無 Options 時固定標頭長度</strong>：<strong>20 bytes</strong>（5 列 × 32 bits）。加上 TCP 20B 標頭 = <strong>40 bytes</strong> overhead。</li>
+          <li><strong>關鍵欄位</strong>：
+            <ul>
+              <li><code>Version</code> (4b)：IPv4 為 4。</li>
+              <li><code>Header Length</code> (4b)：標頭長度。</li>
+              <li><code>ToS</code> (8b)：DiffServ (0:5) + ECN (6:7)。</li>
+              <li><code>Total Length</code> (16b)：最大 64 KB，典型 ≤ 1500 bytes (Ethernet MTU)。</li>
+              <li><code>ID / Flags / Fragment Offset</code>：切割與重組用。</li>
+              <li><code>TTL (Time-to-Live)</code> (8b)：防止封包在路由迴圈無限繞行；每經一台路由器 <strong>減 1</strong>，減至 <strong>0</strong> 則丟棄並回傳 ICMP Type 11 Code 0。</li>
+              <li><code>Upper-layer Protocol</code> (8b)：給目的端 demux（如 TCP=6, UDP=17）。</li>
+              <li><code>Header Checksum</code> (16b)：只檢核 IPv4 標頭（因每 hop TTL 變，每台路由器皆須重算）。</li>
+              <li><code>Source / Dest IP</code>：各 32 bits。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4.5 IPv4 Addressing、Subnets、CIDR 與 DHCP <span class="tag tag-must">HW4 Q2</span></h3>
+        <ul>
+          <li><strong>IP Address</strong>：32-bit，配發給每個 <strong>interface</strong>（路由器有多個 interface 故有多個 IP）。</li>
+          <li><strong>Subnet 判斷法</strong>：將所有 interface 與 host/router 拆離後形成的獨立「孤島」，同 subnet 裝置無須經路由器即可物理互通，且共享高位 subnet bits。</li>
+          <li><strong>CIDR (Classless InterDomain Routing)</strong>：格式 <code>a.b.c.d/x</code>，<code>x</code> 為 subnet prefix 長度，剩餘 <code>h = 32 - x</code> 為 host bits；總位址 <code>2<sup>h</sup></code>，可用主機數 <code>2<sup>h</sup> - 2</code>（扣全 0 網路位址與全 1 廣播位址）。</li>
+          <li><strong>Route Aggregation (Hierarchical Addressing)</strong>：ISP 向上游聚合廣告單一大 prefix（如 <code>200.23.16.0/20</code>）；若其中某機構跳槽至另一 ISP，新 ISP 廣告更精確路由（<code>200.23.18.0/23</code>），靠 <strong>LPM</strong> 正確導流。位址總管機構為 <strong>ICANN</strong>。</li>
+          <li><strong>DHCP (Dynamic Host Configuration Protocol)</strong>：Plug-and-play，走 <strong>UDP (Client port 68, Server port 67)</strong>，四步驟 <strong>DORA</strong>：
+            <ol>
+              <li><strong>Discover</strong> (廣播 <code>0.0.0.0 → 255.255.255.255</code>) [可略]</li>
+              <li><strong>Offer</strong> (廣播，含 <code>yiaddr</code> 與 lease lifetime) [可略]</li>
+              <li><strong>Request</strong> (廣播確認選用該 IP)</li>
+              <li><strong>ACK</strong> (廣播正式核發)</li>
+            </ol>
+            <strong>DHCP 回傳 4 項資訊</strong>：① 分配的 IP、② Subnet mask、③ First-hop router (default gateway) IP、④ DNS server 名稱與 IP。
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4.6 NAT 與 Private IP <span class="tag tag-must">HW4 Q3</span></h3>
+        <ul>
+          <li><strong>Private IP 三大保留區段</strong>：<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>。僅能用於區域網路內部，<strong>不可出現於公網 Internet</strong>（因全球無數內網重複使用，非全域唯一）。</li>
+          <li><strong>NAT (Network Address Translation) 運作</strong>：
+            <ul>
+              <li><strong>外出 (Outgoing)</strong>：將 <code>(Src IP, Src Port)</code> 改寫為 <code>(NAT WAN IP, New Port)</code> 並記入 NAT translation table。</li>
+              <li><strong>進入 (Incoming)</strong>：查 NAT table 將 <code>(Dst IP, Dst Port)</code> 還原回內網 <code>(LAN IP, LAN Port)</code>。</li>
+            </ul>
+          </li>
+          <li><strong>優點</strong>：全內網共用 1 個公網 IP、改內網 IP 免通知外界、換 ISP 免改內網 IP、隱藏內網增進安全。</li>
+          <li><strong>爭議</strong>：路由器本應只處理到 Layer 3 卻竄改 Layer 4 Port（違反 <strong>end-to-end argument</strong>）、地址不足應由 IPv6 解決、造成 <strong>NAT traversal</strong> 問題（外部難主動連入內網伺服器）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4.7 IPv6 與 Tunneling <span class="tag tag-must">HW4 Q4</span></h3>
+        <ul>
+          <li><strong>IPv6 標頭</strong>：<strong>固定 40 bytes</strong>、<strong>128-bit</strong> 位址、新增 <code>Flow Label</code> 與 <code>Priority</code>、<code>TTL</code> 改稱 <code>Hop Limit</code>、<code>Upper Layer</code> 改稱 <code>Next Header</code>。</li>
+          <li><strong>相比 IPv4 刪除的三項（加速轉送）</strong>：
+            <ol>
+              <li><strong>No Checksum</strong>（交由 Link/Transport 層檢核，免每 hop 重算）。</li>
+              <li><strong>No Fragmentation / Reassembly</strong>（路由器不切割，過大直接丟並回 ICMP Too Big）。</li>
+              <li><strong>No Options</strong>（移出基本標頭，改由 Next Header 串接）。</li>
+            </ol>
+          </li>
+          <li><strong>Tunneling（IPv4 → IPv6 過渡）</strong>：無須 flag day。雙堆疊路由器 (IPv6/v4) 將整個 <strong>IPv6 datagram 封裝成 IPv4 datagram 的 payload</strong>，穿越中間純 IPv4 網路後再解封裝。<strong>IPv6 視該 IPv4 tunnel 為一條 Link-layer 鏈路</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>4.8 Generalized Forwarding (OpenFlow) 與 Middleboxes <span class="tag tag-must">HW4 Q5</span></h3>
+        <ul>
+          <li><strong>Match + Action 抽象</strong>：比對封包標頭欄位（Match），執行對應動作（Action），搭配 Priority 與 Counters。</li>
+          <li><strong>Destination-based vs. Generalized (SDN/OpenFlow)</strong>：
+            <ul>
+              <li>傳統路由器：只 match <strong>目的 IP prefix</strong>，action 只有 <strong>forward</strong> 到某 output port。</li>
+              <li>OpenFlow：可 match 跨三層共 12 欄位（Ingress Port, Src/Dst MAC, Eth Type, VLAN ID/Pri, IP Src/Dst/Proto/ToS, TCP/UDP Src/Dst Port）；4 大 action：① <strong>Forward</strong> to port(s)、② <strong>Drop</strong>、③ <strong>Modify</strong> header fields、④ <strong>Encapsulate &amp; send to controller</strong>。</li>
+            </ul>
+          </li>
+          <li><strong>統一四類設備</strong>：Router (Dst IP → forward)、Switch (Dst MAC → forward/flood)、Firewall (IP/Port → permit/drop)、NAT (IP/Port → rewrite)。</li>
+          <li><strong>Middleboxes (RFC 3234)</strong>：在資料路徑上執行非標準 IP 路由功能的設備（NAT, Firewall, IDS, Load Balancer, Cache）。趨勢：白牌硬體 + SDN + <strong>NFV (Network Functions Virtualization)</strong>。</li>
+          <li><strong>IP Hourglass 與 RFC 1958</strong>：IP 為「細腰 (thin waist)」；三大基石：簡單連通性、IP 細腰、智慧與複雜度置於網路邊緣 (<strong>End-to-End Argument</strong>)。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CHAPTER 5 -->
+    <h2 class="ch-title" id="ch5">Chapter 5｜Network Layer: Control Plane</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>5.1 路由演算法分類與 Dijkstra (Link-State) <span class="tag tag-must">HW5 Q4</span></h3>
+        <ul>
+          <li><strong>Global (Link-State, LS)</strong>：透過 link-state broadcast 讓所有路由器掌握<strong>完整拓樸與所有鏈路成本</strong>，各自跑 Dijkstra。</li>
+          <li><strong>Decentralized (Distance Vector, DV)</strong>：初始只知相鄰鏈路成本，透過與<strong>直連鄰居</strong>反覆交換 DV 收斂（Bellman-Ford）。</li>
+          <li><strong>Dijkstra 核心步驟</strong>：
+            <ol>
+              <li>初始 <code>N' = {u}</code>；直連鄰居 <code>D(v) = c(u,v)</code>，否則 <code>∞</code>。</li>
+              <li>每回合選 <strong>不在 <code>N'</code> 且 <code>D(w)</code> 最小</strong> 的節點 <code>w</code> 加入 <code>N'</code>。</li>
+              <li>更新所有與 <code>w</code> 相鄰且不在 <code>N'</code> 之 <code>v</code>：<code>D(v) = min(D(v), D(w) + c(w,v))</code>，若變小則更新前驅 <code>p(v) = w</code>。</li>
+            </ol>
+          </li>
+          <li><strong>Oscillation (路由震盪)</strong>：當鏈路成本取決於即時流量 (traffic volume) 且路由同步更新時，會造成流量反覆在順/逆時針間震盪。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>5.2 Distance Vector (Bellman-Ford) 與 Count-to-Infinity <span class="tag tag-must">HW5 Q5</span></h3>
+        <div class="formula">Bellman-Ford 方程式：D<sub>x</sub>(y) = min<sub>v</sub> { c(x, v) + D<sub>v</sub>(y) }</div>
+        <ul>
+          <li><strong>特性</strong>：Distributed、Iterative、Asynchronous、Self-stopping（<strong>唯有自身 DV 改變時才通知鄰居</strong>）。</li>
+          <li><strong>Good News Travels Fast</strong>：鏈路成本<strong>變小</strong>時，好消息每回合向外擴散 1 hop，極快收斂。</li>
+          <li><strong>Bad News Travels Slow (Count-to-Infinity)</strong>：鏈路成本大幅<strong>變大</strong>（或斷線）時，鄰居尚未得知而回報「依賴自己」的舊路徑，導致雙方互相加 1 形成路由迴圈直到超過替代路徑成本（如 4→60 時在 y、z 間跳動 44 次才改走 50）。</li>
+        </ul>
+      </div>
+
+      <div class="card full">
+        <h3>5.3 Link-State (LS) vs. Distance Vector (DV) 必考比較表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>比較維度</th><th>Link-State (Dijkstra / OSPF)</th><th>Distance Vector (Bellman-Ford / RIP)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>資訊範圍</strong></td><td>Global（所有路由器皆知完整拓樸與所有 link cost）</td><td>Decentralized（僅知直連鄰居與鄰居送來的 DV）</td></tr>
+              <tr><td><strong>訊息交換對象</strong></td><td><strong>Flood 給整個 AS 內所有路由器</strong></td><td><strong>僅交換給直接相鄰鄰居 (directly attached neighbors)</strong></td></tr>
+              <tr><td><strong>Message Complexity</strong></td><td><code>O(n<sup>2</sup>)</code> 或 <code>O(|N||E|)</code> 訊息</td><td>僅鄰居間交換，視收斂時間而定</td></tr>
+              <tr><td><strong>收斂速度與問題</strong></td><td>計算 <code>O(n<sup>2</sup>)</code>，收斂快；但流量相關成本可能 <strong>oscillations</strong></td><td>收斂時間不定；可能出現 <strong>routing loops</strong> 與 <strong>count-to-infinity</strong></td></tr>
+              <tr><td><strong>強健性 (Robustness)</strong></td><td>較佳：故障路由器只會亂報自己的 link cost，且各路由器獨立算表</td><td>較差：故障路由器可亂報「到任何地方成本極低」，錯誤會<strong>傳染擴散全網</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>5.4 階層式路由 (AS) 與 OSPF <span class="tag tag-must">HW5 Q1</span></h3>
+        <ul>
+          <li><strong>為何分 AS (Autonomous Systems)</strong>：① <strong>Scale</strong>（路由表與更新流量太大）、② <strong>Administrative Autonomy</strong>（各 ISP 自主控管內部路由）。</li>
+          <li><strong>Intra-AS (IGP)</strong>：同 AS 內跑相同協定（RIP、EIGRP、<strong>OSPF</strong>、IS-IS）；注重<strong>效能 (performance)</strong>。</li>
+          <li><strong>OSPF (Open Shortest Path First)</strong>：
+            <ul>
+              <li>Classic <strong>Link-State</strong>，每個路由器將 LSA <strong>flood 給整個 AS 內所有路由器</strong>（不是只給直連鄰居！）。</li>
+              <li><strong>直接封裝在 IP 上</strong>（不經 TCP/UDP）。</li>
+              <li>支援多重 metric（頻寬、延遲）且<strong>所有訊息皆有認證 (authentication)</strong> 防惡意入侵。</li>
+              <li><strong>Hierarchical OSPF</strong>：分兩層 — <strong>Local Areas</strong> 與 <strong>Backbone</strong>；由 <strong>Area Border Routers (ABR)</strong> 摘要區域距離廣告進 Backbone，<strong>Boundary Router</strong> 連接其他 AS。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>5.5 Inter-AS 路由：BGP 與 Hot Potato <span class="tag tag-must">HW5 Q2</span></h3>
+        <ul>
+          <li><strong>BGP (Border Gateway Protocol)</strong>：網際網路唯一事實標準 Inter-AS 協定，屬於 <strong>Path Vector</strong> 協定；透過半永久 <strong>TCP</strong> 連線交換前綴可達性與屬性（<code>AS-PATH</code>, <code>NEXT-HOP</code>）。</li>
+          <li><strong>eBGP vs. iBGP</strong>：
+            <ul>
+              <li><strong>eBGP</strong>：跨 AS 邊界，向相鄰 AS 取得外部子網可達資訊。</li>
+              <li><strong>iBGP</strong>：AS 內部，將學到的外部路徑廣播給 AS 內所有路由器。</li>
+              <li>Gateway router 同時執行 eBGP、iBGP 與 Intra-AS (OSPF)。</li>
+            </ul>
+          </li>
+          <li><strong>Policy-based Routing (政策優先於效能)</strong>：
+            <ul>
+              <li>Import/Export policy 決定是否接受或對外廣告路徑，因此 <strong>BGP 不一定選最短 AS-PATH</strong>！</li>
+              <li><strong>商業原則</strong>：ISP 只願幫付費客戶轉送流量，不幫其他競爭 ISP 免費做 transit（例：Provider B 不向 Provider C 廣告經由 A 的路徑；<strong>Dual-homed customer <code>x</code></strong> 不向 B 廣告通往 C 的路徑）。</li>
+            </ul>
+          </li>
+          <li><strong>Hot Potato Routing（燙手山芋）</strong>：當 AS 內路由器可經多個 gateway 到外部目的 <code>X</code> 時，選擇<strong>Intra-AS (OSPF) 內部成本最小</strong>的 gateway 盡快把封包丟出自家 AS，不管後續跨了幾個 AS！</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>5.6 SDN Control Plane（含 ODL / ONOS 簡述）</h3>
+        <ul>
+          <li><strong>傳統路由做不到的 Traffic Engineering</strong>：無法直接指定非最短路徑、無法分流負載平衡 (load balancing)、無法對同目的地紅/藍流量走不同路（因只靠調 link weight + destination-based）。</li>
+          <li><strong>SDN 四大特徵</strong>：① Flow-based generalized forwarding、② Control / Data plane 分離、③ Control 功能外移至遠端 Controller、④ 可程式化控制應用 (Programmable control apps)。</li>
+          <li><strong>三層架構</strong>：Data-plane switches ←(<strong>Southbound API</strong>，如 OpenFlow over TCP)→ <strong>SDN Controller (Network OS)</strong> ←(<strong>Northbound API</strong>，如 RESTful/Intent)→ Network-control applications（路由、防火牆、負載平衡）。</li>
+          <li><strong>Controller 三大元件</strong>：Communication layer、Network-wide distributed state management、Interface layer to apps。</li>
+          <li><strong>鏈路斷線 6 步驟</strong>：① S1 用 OpenFlow port-status 通知 Controller → ② Controller 更新 link state → ③ 觸發已註冊的 Dijkstra app → ④ App 讀圖重算新路徑 → ⑤ 通知 flow-table 模組算新表 → ⑥ Controller 用 OpenFlow 安裝新 flow table 至受影響 switches。</li>
+          <li><strong>實作（Briefly）</strong>：<strong>OpenDaylight (ODL)</strong> 核心為 <strong>SAL (Service Abstraction Layer)</strong>；<strong>ONOS</strong> 強調 <strong>Intent framework (說 what 而非 how)</strong> 與高可靠分散式核心。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>5.7 ICMP 與 Network Management (SNMP / NETCONF) <span class="tag tag-must">HW5 Q3</span></h3>
+        <ul>
+          <li><strong>ICMP (Internet Control Message Protocol)</strong>：位在網路層「IP 之上」（封裝於 IP datagram），用於錯誤回報與探測；含 Type、Code 及引發錯誤封包的前 8 bytes。
+            <ul>
+              <li><strong>Ping</strong>：Echo Request (<strong>Type 8, Code 0</strong>) / Echo Reply (<strong>Type 0, Code 0</strong>)。</li>
+              <li><strong>Traceroute</strong>：發送 TTL = 1, 2, 3... 的 UDP probes（每組 3 個）；中途第 n 台路由器將 TTL 減至 0 丟棄並回傳 <strong>Type 11, Code 0 (TTL expired)</strong>；抵達目的主機（故意送往無效 UDP port）回傳 <strong>Type 3, Code 3 (Dest port unreachable)</strong> 即停止！</li>
+            </ul>
+          </li>
+          <li><strong>Network Management 四要素</strong>：Managing server、Managed device、Agent、MIB/Data。三種方式：CLI (SSH)、<strong>SNMP/MIB</strong>、<strong>NETCONF/YANG</strong>。</li>
+          <li><strong>SNMP (Briefly)</strong>：兩種模式 — <strong>Request/Response</strong>（輪詢讀寫 MIB）與 <strong>Trap</strong>（設備主動報警）。<strong>為何選 UDP 而非 TCP？</strong>網路故障壅塞時 TCP 連線/重傳會惡化壅塞甚至建不起連線，UDP 無連線、開銷極低、能在網路異常時仍盡力傳送管理/告警封包。</li>
+          <li><strong>NETCONF / YANG (Briefly)</strong>：全網多設備組態管理（支援 atomic-commit），<strong>NETCONF</strong> 以 <strong>XML 編碼 RPC</strong> 透過安全可靠傳輸（如 <strong>TLS</strong>）交換；<strong>YANG</strong> 為資料建模語言（定義結構與限制條件）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CHAPTER 6 -->
+    <h2 class="ch-title" id="ch6">Chapter 6｜The Link Layer and LANs</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>6.1 Link Layer 服務與雙重可靠度 <span class="tag tag-must">HW6 Q1</span></h3>
+        <ul>
+          <li><strong>術語</strong>：Hosts &amp; Routers = <strong>nodes</strong>；相鄰通道 = <strong>links</strong>；Layer-2 封包 = <strong>frame</strong>（封裝 datagram）。</li>
+          <li><strong>服務</strong>：Framing、Link access (MAC)、Reliable delivery（低錯誤有線少用，高錯誤無線 WiFi 常用）、Flow control、Error detection/correction、Half/Full-duplex。</li>
+          <li><strong>實作位置</strong>：主機與路由器的 <strong>NIC (Network Interface Card)</strong>，硬體 + 韌體 + 軟體整合（涵蓋 Link + Physical 層）。</li>
+          <li><strong>為何全鏈路可靠仍不能拿掉 TCP？</strong>Link layer 只保單一跳 (hop-by-hop) 無誤，無法處理<strong>路由器內部 buffer overflow 丟包、記憶體位元錯誤、路由改變導致封包亂序 (out-of-order) 或失蹤</strong>，故仍須 TCP 提供 End-to-End 可靠度。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>6.2 Error Detection &amp; CRC <span class="tag tag-must">HW6 Q5</span></h3>
+        <ul>
+          <li><strong>Parity</strong>：1D 單一位元偶同位（偵測單 bit 錯）；<strong>2D Parity</strong> 可<strong>偵測並更正單 bit 錯</strong>（交錯行列即錯誤位元）。</li>
+          <li><strong>Internet Checksum</strong>：16-bit 1's complement sum（運輸/網路層用，檢錯能力較弱）。</li>
+          <li><strong>CRC (Cyclic Redundancy Check)</strong>：給定 <code>d</code>-bit 資料 <code>D</code> 與 <code>(r+1)</code>-bit 生成器 <code>G</code>，求 <code>r</code>-bit 餘數 <code>R</code>：
+            <div class="formula">D · 2<sup>r</sup> XOR R = nG &nbsp;⟺&nbsp; R = remainder [ (D · 2<sup>r</sup>) ÷<sub>mod 2</sub> G ] &nbsp;&nbsp;|&nbsp;&nbsp; 傳送：&lt;D, R&gt;</div>
+            <ul>
+              <li>Mod-2 運算：<strong>無進位、無借位，加減皆等於 XOR</strong>。</li>
+              <li>接收端將收到的 <code>&lt;D, R&gt;</code> 除以 <code>G</code>：餘數非 0 = 必有錯；餘數為 0 = 未偵測出錯。</li>
+              <li>可保證偵測所有長度 <strong>&lt; r + 1 bits</strong> 的突發錯誤 (burst errors)，廣泛用於 Ethernet / WiFi。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>6.3 Multiple Access Protocols (MAC) <span class="tag tag-must">HW6 Q3, Q4, Q6</span></h3>
+        <ul>
+          <li><strong>三大類</strong>：① <strong>Channel Partitioning</strong> (TDMA, FDMA — 高負載公平無碰撞，低負載浪費只拿 <code>1/N</code> 頻寬)、② <strong>Random Access</strong> (ALOHA, CSMA, CSMA/CD, CSMA/CA — 低負載獨享全速 <code>R</code>，高負載碰撞多)、③ <strong>Taking Turns</strong> (Polling 有 master 單點故障；Token Passing 有 token 遺失/延遲)。</li>
+          <li><strong>ALOHA 最大效率（N→∞）</strong>：
+            <div class="formula">Slotted ALOHA：p* = 1/N → E<sub>max</sub> = 1/e ≈ 37% &nbsp;|&nbsp; Pure ALOHA (脆弱期 2T)：E<sub>max</sub> = 1/(2e) ≈ 18%</div>
+          </li>
+          <li><strong>CSMA 為何還會碰撞？</strong>因 <strong>Propagation Delay (傳播延遲)</strong>，節點 B 在節點 A 剛送出的訊號尚未傳到 B 前偵測通道為空閒而同時發送，導致碰撞。</li>
+          <li><strong>Ethernet CSMA/CD 與 Binary Exponential Backoff</strong>：邊送邊偵測碰撞，撞到立即 abort 並送 <strong>jam signal</strong>；第 <code>m</code> 次碰撞後從 <code>{0, 1, ..., 2<sup>min(m,10)</sup> - 1}</code> 均勻隨機選 <code>K</code>，等待 <strong><code>K × 512</code> bit times</strong> 後重試。</li>
+          <li><strong>CSMA/CD 效率公式</strong>：
+            <div class="formula">Efficiency = 1 / (1 + 5 · t<sub>prop</sub> / t<sub>trans</sub>) &nbsp;（t<sub>prop</sub> → 0 或 t<sub>trans</sub> → ∞ 時效率趨近 1）</div>
+          </li>
+          <li><strong>DOCSIS (Cable Access)</strong>：下行多通道 FDM 廣播（含 MAP frame 排程上行時槽）；上行同時混用 <strong>TDM（已指派）+ Random Access（競爭申請）</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>6.4 MAC 位址、ARP 與跨子網定址 <span class="tag tag-must">HW6 Q2</span></h3>
+        <ul>
+          <li><strong>MAC vs. IP</strong>：MAC 為 <strong>48-bit (6B) 十六進位</strong>、由 IEEE 分配燒錄於 NIC ROM、<strong>平坦可攜式 (flat, portable)</strong>（似身分證字號）；IP 為 32-bit 階層不可攜（似郵遞地址）。</li>
+          <li><strong>ARP (Address Resolution Protocol)</strong>：在<strong>同一 LAN 內</strong>由已知 IP 查 MAC；ARP table 存 <code>&lt;IP; MAC; TTL&gt;</code>（TTL 通常 <strong>20 分鐘</strong>），屬於 plug-and-play。
+            <ul>
+              <li><strong>ARP Query 必用 Broadcast (<code>FF-FF-FF-FF-FF-FF</code>)</strong>：因詢問者根本不知道目標 MAC 是誰。</li>
+              <li><strong>ARP Response 用 Unicast (指定詢問者 MAC)</strong>：因 Query 封包中已附上詢問者的 MAC 與 IP，單播回覆即可避免打擾 LAN 上其他主機。</li>
+            </ul>
+          </li>
+          <li><strong>跨子網傳送黃金法則 (A → R → B)</strong>：
+            <ul>
+              <li><strong>IP Header (Src IP, Dst IP)</strong>：全程<strong>不變</strong>（永遠是 A 到 B，除非經 NAT）。</li>
+              <li><strong>MAC Header (Src MAC, Dst MAC)</strong>：<strong>每過一台路由器 (hop) 就重新封裝改變一次</strong>！A→R 時 Dst MAC 是 R 左介面；R→B 時 Src MAC 變 R 右介面、Dst MAC 變 B。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>6.5 Ethernet 與 Ethernet Switches</h3>
+        <ul>
+          <li><strong>Ethernet 特性</strong>：<strong>Connectionless</strong>（無握手）、<strong>Unreliable</strong>（不回 ACK/NAK，CRC 錯直接丟包交給上層 TCP 重傳）。</li>
+          <li><strong>Ethernet Frame 結構</strong>：<strong>Preamble (8B</strong>：7 個 <code>10101010</code> + 1 個 <code>10101011</code> 同步時脈) | <strong>Dst MAC (6B)</strong> | <strong>Src MAC (6B)</strong> | <strong>Type (2B</strong>，上層協定 demux) | <strong>Data (Payload)</strong> | <strong>CRC (4B)</strong>。</li>
+          <li><strong>Switch 三大特性</strong>：Store-and-forward、<strong>Transparent</strong>（主機不知其存在）、<strong>Plug-and-play &amp; Self-learning</strong>。每條連至 Switch 的鏈路為獨立 <strong>collision domain</strong>（full-duplex 無碰撞），A→A' 與 B→B' 可同時傳輸（但 A→A' 與 C→A' 不可同時）。</li>
+          <li><strong>Switch Self-Learning &amp; Filtering/Forwarding 演算法</strong>：
+            <ol>
+              <li>收到 frame，先記下 <strong>(Src MAC, 進入介面, TTL)</strong> 至 switch table。</li>
+              <li>用 <strong>Dst MAC</strong> 查表：
+                <ul>
+                  <li>找到且目的介面 = 進入介面 → <strong>Drop (過濾)</strong>。</li>
+                  <li>找到且目的介面 ≠ 進入介面 → <strong>Forward</strong> 至該單一介面。</li>
+                  <li>找不到 → <strong>Flood</strong>（送往除進入介面外的所有介面）。</li>
+                </ul>
+              </li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>6.6 VLANs、Datacenter 與 Web 請求全流程</h3>
+        <ul>
+          <li><strong>Switch vs. Router</strong>：皆為 store-and-forward；Switch 看 Layer-2 MAC、靠 flooding/learning 建表、無法隔離廣播域；Router 看 Layer-3 IP、靠路由演算法建表、隔離廣播域。</li>
+          <li><strong>VLAN (Virtual LAN)</strong>：在單一實體基礎上切出多個邏輯廣播域（隔離 ARP/DHCP 廣播、支援人員換座免換線），分 Port-based 與 MAC-based。跨 VLAN 通訊必須經由 <strong>Router</strong>。</li>
+          <li><strong>跨多台 Switch 的 VLAN：Trunk Port + 802.1Q</strong>：在 Src MAC 與 Type 之間插入 <strong>4 bytes 802.1Q Tag</strong>（2B TPID 固定 <code>81-00</code> + 2B TCI 含 <strong>12-bit VLAN ID</strong> 與 3-bit priority），並<strong>重算 CRC</strong>。</li>
+          <li><strong>Datacenter Networks</strong>：階層拓樸（Server racks → <strong>TOR switch</strong> → Tier-2 → Tier-1 → Border routers）；靠 <strong>multipath</strong> 增頻寬與容錯；<strong>Load Balancer</strong> 做應用層路由隱藏內部；新技術含 <strong>RoCE</strong> (RDMA over Converged Ethernet)、<strong>ECN/DCTCP</strong>、SDN。</li>
+          <li><strong>A Day in the Life of a Web Request（必背順序）</strong>：
+            <div class="formula">① DHCP (拿 IP / Mask / 1st-hop Router / DNS) → ② ARP (問 1st-hop Router 的 MAC) → ③ DNS over UDP (查目標 IP) → ④ TCP 3-Way Handshake (SYN / SYNACK / ACK) → ⑤ HTTP Request / Reply</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2 ==================== -->
+  <section id="sec-traps">
+    <h1 class="sec-title">二、特殊重點與易錯陷阱（取分快） <span class="muted">高頻失分點 × 秒殺口訣</span></h1>
+    <div class="grid">
+      <div class="card trap-card must">
+        <h3><span class="tag tag-must">必考</span> <span class="tag tag-tip">口訣</span> CIDR 切割三步秒算</h3>
+        <p><strong>步驟</strong>：① 先依需求<strong>由大到小</strong>排子網（避免對齊浪費）→ ② 找最小 <code>h</code> 使 <code>2<sup>h</sup> - 2 ≥ 所需主機數</code>，得遮罩 <code>/(32-h)</code> → ③ 起始位址必須是區塊大小 <code>2<sup>h</sup></code> 的整數倍！</p>
+        <p><span class="tag tag-deduct">容易扣分處</span> 沒扣 <code>-2</code>（網路位址與廣播位址），或沒對齊邊界（例如 <code>/26</code> 只能從 <code>.0, .64, .128, .192</code> 開始，不可從 <code>.32</code> 開始）。</p>
+      </div>
+
+      <div class="card trap-card">
+        <h3><span class="tag tag-trap">高頻陷阱</span> OSPF 廣播範圍 vs. DV 交換對象</h3>
+        <p><strong>陷阱題</strong>：「OSPF 只把鏈路資訊送給直連鄰居，對嗎？」→ <strong>FALSE！</strong></p>
+        <p><strong>秒判口訣</strong>：<strong>OSPF = LS = 廣播整個 AS</strong>（直接跑在 IP 上）；<strong>RIP / DV = 只傳直連鄰居</strong>。</p>
+      </div>
+
+      <div class="card trap-card">
+        <h3><span class="tag tag-trap">高頻陷阱</span> BGP 最短 AS-PATH 迷思</h3>
+        <p><strong>陷阱題</strong>：「BGP 一定選無迴圈且 AS-PATH 最短的路徑嗎？」→ <strong>NO！</strong></p>
+        <p><strong>得分關鍵</strong>：BGP 是 <strong>policy-based</strong>，<strong>Local Preference / 商業政策</strong>（例如不幫競爭對手轉送、偏好特定客戶/合作夥伴）優先於 AS-PATH 長度；此外 <strong>Hot Potato Routing</strong> 也可能為了省自家 AS 內成本而選更長 AS-PATH！</p>
+      </div>
+
+      <div class="card trap-card must">
+        <h3><span class="tag tag-must">必考</span> <span class="tag tag-trap">高頻陷阱</span> DV 題目兩大暗坑（HW5 Q5 原型）</h3>
+        <ul>
+          <li><strong>暗坑 1</strong>：到直連鄰居 <code>y</code> 的最短成本未必是直連成本 <code>c(x,y)</code>！務必套 Bellman-Ford 比較繞道 <code>w</code> 是否更短（例：<code>c(x,y)=5</code>，但經 <code>w</code> 只要 <code>2+2=4</code>）。</li>
+          <li><strong>暗坑 2</strong>：題目若寫 <strong>strictly positive integer link costs</strong>，代表新成本最小只能是 <strong>1</strong>（不可為 0 或小數），算 <code>c'(x,y) + D<sub>y</sub>(u)</code> 時若最小值剛好等於原 <code>D<sub>x</sub>(u)</code>，就<strong>不會觸發更新通知</strong>！</li>
+        </ul>
+      </div>
+
+      <div class="card trap-card">
+        <h3><span class="tag tag-deduct">容易扣分處</span> Dijkstra 寫表 3 條鐵則</h3>
+        <ol>
+          <li>一定要畫完整表格：<code>Step | N' | D(v),p(v) ...</code>，已進 <code>N'</code> 的欄位畫橫線留空，不要再修改。</li>
+          <li>只有當 <code>D(w) + c(w,v) &lt; D(v)</code>（嚴格小於）時才更新 <code>D(v)</code> 與 <code>p(v)</code>。</li>
+          <li>題目若要求 <strong>Forwarding Table</strong>，欄位是「目的 → <strong>從起點出發的第一跳 (outgoing link)</strong>」，不是直接抄前驅 <code>p(v)</code>！須沿 <code>p(v)</code> 往回追到起點。</li>
+        </ol>
+      </div>
+
+      <div class="card trap-card must">
+        <h3><span class="tag tag-must">必考</span> <span class="tag tag-deduct">容易扣分處</span> CRC 計算兩大扣分點</h3>
+        <ul>
+          <li><strong>忘記補 <code>r</code> 個 0</strong>：<code>G</code> 有 <code>r+1</code> bits，必先在 <code>D</code> 尾端補 <strong><code>r</code> 個 0</strong>（例：<code>G=1001</code> 為 4 bits → 補 <strong>3 個 0</strong>）。</li>
+          <li><strong>忘記 mod-2 是 XOR</strong>：<code>1 - 1 = 0</code>、<code>0 - 1 = 1</code>（無借位！）。餘數 <code>R</code> 必為 <code>r</code> bits（前面有 0 也要保留，如 <code>011</code>），傳送值為 <code>D</code> 直接接上 <code>R</code>。</li>
+        </ul>
+      </div>
+
+      <div class="card trap-card">
+        <h3><span class="tag tag-trap">高頻陷阱</span> CSMA/CD Binary Backoff 機率</h3>
+        <p>第 <code>m</code> 次碰撞後，<code>K</code> 取自 <code>{0, 1, ..., 2<sup>min(m,10)</sup> - 1}</code>，共 <strong><code>2<sup>min(m,10)</sup></code></strong> 個值（含 0！）。</p>
+        <p><span class="tag tag-deduct">容易扣分處</span> 錯把分母寫成 <code>2<sup>m</sup> - 1</code>（漏算 <code>K=0</code>）；或 <code>m &gt; 10</code> 時忘記上限卡在 <code>2<sup>10</sup> = 1024</code>。</p>
+      </div>
+
+      <div class="card trap-card tip">
+        <h3><span class="tag tag-tip">口訣</span> 跨子網表頭變化 &amp; Switch 過濾規則</h3>
+        <ul>
+          <li><strong>IP 頭尾不變，MAC 逢 Router 必換</strong>（Switch 不改 IP 也不改 MAC，它對主機透明！）。</li>
+          <li><strong>Switch 查表口訣</strong>：<strong>學來源 (Src MAC)，查目的 (Dst MAC)；同埠丟 (Drop)，異埠送 (Forward)，沒看過就洪泛 (Flood)</strong>。</li>
+          <li><strong>廣播誰擋誰不擋</strong>：<strong>Switch 不擋廣播</strong>（全 LAN 同廣播域）；<strong>Router 與 VLAN 才擋廣播</strong>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3 ==================== -->
+  <section id="sec-solved">
+    <h1 class="sec-title">三、精選代表題與秒解示範 <span class="muted">完整收錄 HW4・HW5・HW6 所有題型秒殺範本</span></h1>
+
+    <!-- HW4 -->
+    <h2 class="ch-title">Ch 4 代表題（取自 HW4 Q1–Q5）</h2>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW4 Q1</span><span class="tag tag-must">IPv4 標頭與 TTL</span></div>
+      <div class="prob-q">(a) 典型無 options 的 IPv4 datagram 標頭有幾 bytes？ (b) TTL 欄位的目的為何？路由器如何處理？</div>
+      <p><span class="eye">題眼</span>：<code>without optional header field</code> → 固定 20 bytes；<code>TTL function at router</code> → 減 1、歸 0 丟棄回 ICMP。</p>
+      <ol>
+        <li><strong>(a)</strong> <strong>20 bytes</strong>（5 行 × 32 bits = 160 bits）。</li>
+        <li><strong>(b)</strong> 目的：防止封包因路由迴圈 (routing loops) 在網路中無限循環消耗頻寬。處理方式：每經過一台路由器，路由器將 <strong>TTL 減 1</strong>；若減完後 <strong>TTL = 0</strong>，路由器將封包<strong>丟棄 (drop)</strong>，並回傳 <strong>ICMP Time Exceeded (Type 11, Code 0)</strong> 給來源端。</li>
+      </ol>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>20 bytes</code>、<code>prevent infinite loops (routing loop)</code>、<code>decrement by 1 at each router</code>、<code>drop when TTL reaches 0</code>、<code>ICMP error message</code></div>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW4 Q2</span><span class="tag tag-must">CIDR 子網切割計算</span></div>
+      <div class="prob-q">給予前綴 <code>223.3.16.0/24</code>，切出 3 個子網：Subnet 1 需支援 120 個 interfaces，Subnet 2 與 3 各需支援 50 個 interfaces。寫出三個 <code>a.b.c.d/x</code> 位址。</div>
+      <p><span class="eye">題眼</span>：<code>/24</code> 剩最後 8 bits (0–255)；需求 120、50、50 依大到小切。</p>
+      <ol>
+        <li><strong>Subnet 1 (120)</strong>：找 <code>2<sup>h</sup> - 2 ≥ 120</code> → <code>h = 7</code> (<code>128 - 2 = 126 ≥ 120</code>) → 遮罩 <code>32 - 7 = /25</code> → <code>223.3.16.0/25</code>（範圍 <code>.0 ~ .127</code>）。</li>
+        <li><strong>Subnet 2 (50)</strong>：找 <code>2<sup>h</sup> - 2 ≥ 50</code> → <code>h = 6</code> (<code>64 - 2 = 62 ≥ 50</code>) → 遮罩 <code>32 - 6 = /26</code> → 接續 <code>.128</code> 起算 → <code>223.3.16.128/26</code>（範圍 <code>.128 ~ .191</code>）。</li>
+        <li><strong>Subnet 3 (50)</strong>：同上 <code>/26</code> → 接續 <code>.192</code> 起算 → <code>223.3.16.192/26</code>（範圍 <code>.192 ~ .255</code>）。</li>
+      </ol>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>223.3.16.0/25</code>、<code>223.3.16.128/26</code>、<code>223.3.16.192/26</code>（無重疊且滿足對齊）</div>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW4 Q3 &amp; Q4 &amp; Q5</span><span class="tag tag-must">Private IP・IPv6 Tunneling・SDN Match+Action</span></div>
+      <ul>
+        <li><strong>HW4 Q3 (Private IP)</strong>：<span class="eye">題眼</span> <code>private network address in public Internet?</code><br>
+        定義：僅在區域網路內部有效之位址（<code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>）。<strong>不應出現在公網 Internet</strong>，因為全球有成千上萬個私有網路重複使用相同位址（非 globally unique），公網路由器無法決定該轉送到哪一個內網，必須先經 NAT 轉換。</li>
+        <li><strong>HW4 Q4 (IPv6 Tunneling)</strong>：<span class="eye">題眼</span> <code>treat IPv4 tunnel as link-layer?</code><br>
+        <strong>(a)</strong> 雙堆疊路由器將整個 <strong>IPv6 datagram 放入 IPv4 datagram 的 payload</strong>，穿越中間 IPv4 路由器，抵達隧道另一端雙堆疊路由器再解封裝取出 IPv6 datagram。<br>
+        <strong>(b) Agree (同意)</strong>：對兩端 IPv6 路由器而言，整個 IPv4 隧道就像一條直接連接彼此的邏輯 <strong>link-layer 通道</strong>（如同 Ethernet 鏈路承載 IPv6 payload）。</li>
+        <li><strong>HW4 Q5 (Match + Action)</strong>：<span class="eye">題眼</span> <code>destination-based vs SDN (2 fields + 2 actions)</code><br>
+        意義：比對封包標頭欄位值 (match)，再對符合封包執行指定動作 (action)。<br>
+        • 傳統 Destination-based：Match = <strong>destination IP address (longest prefix)</strong>；Action = <strong>forward to output port</strong>。<br>
+        • SDN (OpenFlow)：任選 2 個 Match 欄位（如 <code>Src/Dst MAC</code>, <code>IP Src/Dst</code>, <code>TCP/UDP Src/Dst Port</code>, <code>Ingress Port</code>, <code>VLAN ID</code>）與 2 個 Action（如 <code>Forward</code>, <code>Drop</code>, <code>Modify header fields</code>, <code>Send to controller</code>）。</li>
+      </ul>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>not globally unique</code>、<code>encapsulate IPv6 as IPv4 payload</code>、<code>Agree (logical link-layer protocol)</code>、<code>destination IP prefix → forward</code>、<code>OpenFlow multi-layer match &amp; forward/drop/modify/send-to-controller</code></div>
+    </div>
+
+    <!-- HW5 -->
+    <h2 class="ch-title">Ch 5 代表題（取自 HW5 Q1–Q5）</h2>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW5 Q1 &amp; Q2 &amp; Q3</span><span class="tag tag-must">OSPF・BGP・SNMP 高頻簡答</span></div>
+      <ul>
+        <li><strong>HW5 Q1 (OSPF)</strong>：<code>True or False: OSPF sends link info only to directly attached neighbors?</code><br>
+        <strong>False</strong>。OSPF 為 Link-State 協定，每台路由器會將自己的鏈路狀態廣播 (<strong>flood</strong>) 給<strong>整個 AS 內的所有其他路由器</strong>（讓大家都有完整拓樸以執行 Dijkstra），而非只送直連鄰居。</li>
+        <li><strong>HW5 Q2 (BGP)</strong>：<code>Always choose loop-free route with shortest AS-PATH?</code><br>
+        <strong>No</strong>。BGP 屬於 <strong>policy-based routing</strong>，<strong>Local Preference / 商業與管理政策</strong>優先於 AS-PATH 長度（例如偏好走客戶或便宜鏈路、避開特定 AS）；另外 <strong>Hot Potato Routing</strong> 也可能為了最小化自家 AS 內成本而選較長的 AS-PATH。</li>
+        <li><strong>HW5 Q3 (SNMP over UDP)</strong>：<code>Why UDP rather than TCP for SNMP?</code><br>
+        SNMP 常在網路發生壅塞或故障時用來監控與送出 Trap 告警：① <strong>無連線、低開銷</strong>（免三方交握與維護大量 TCP 狀態）；② 網路惡化時 TCP 的重傳與壅塞控制會加重網路負擔，甚至無法建立連線，而 <strong>UDP 仍能以單一封包盡力送出關鍵管理/告警訊息</strong>。</li>
+      </ul>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>False / broadcast (flood) to all routers in entire AS</code>、<code>No / policy-based / local preference / hot potato</code>、<code>connectionless / low overhead / works during congestion or failure</code></div>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW5 Q4</span><span class="tag tag-must">Dijkstra 演算法全步驟詳解</span></div>
+      <div class="prob-q">從 Node 1 出發，用 Dijkstra 找出到所有其他節點的最短路徑（逐步展示）。</div>
+      <div class="svg-wrap">
+        <svg width="340" height="150" viewBox="0 0 340 150" aria-label="HW5 Q4 Graph">
+          <g stroke="#64748b" stroke-width="2" fill="none">
+            <path d="M 40 85 Q 115 2 210 42"/>
+            <line x1="40" y1="85" x2="115" y2="42"/>
+            <line x1="40" y1="85" x2="115" y2="122"/>
+            <line x1="115" y1="42" x2="210" y2="42"/>
+            <line x1="115" y1="42" x2="210" y2="122"/>
+            <line x1="115" y1="122" x2="210" y2="122"/>
+            <line x1="210" y1="42" x2="210" y2="122"/>
+            <line x1="210" y1="42" x2="295" y2="85"/>
+            <line x1="210" y1="122" x2="295" y2="85"/>
+          </g>
+          <g font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">
+            <text x="115" y="18">5</text>
+            <text x="72" y="58">1</text>
+            <text x="70" y="114">4</text>
+            <text x="162" y="36">3</text>
+            <text x="166" y="78">1</text>
+            <text x="162" y="136">1</text>
+            <text x="222" y="85">1</text>
+            <text x="258" y="58">2</text>
+            <text x="258" y="114">4</text>
+          </g>
+          <g stroke="#2563eb" stroke-width="2" fill="#eff6ff">
+            <circle cx="40" cy="85" r="15"/><circle cx="115" cy="42" r="15"/><circle cx="210" cy="42" r="15"/>
+            <circle cx="115" cy="122" r="15"/><circle cx="210" cy="122" r="15"/><circle cx="295" cy="85" r="15"/>
+          </g>
+          <g font-size="13" font-weight="800" fill="#1e293b" text-anchor="middle" dominant-baseline="central">
+            <text x="40" y="85">1</text><text x="115" y="42">2</text><text x="210" y="42">3</text>
+            <text x="115" y="122">4</text><text x="210" y="122">5</text><text x="295" y="85">6</text>
+          </g>
+        </svg>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>N'</th><th>D(2),p(2)</th><th>D(3),p(3)</th><th>D(4),p(4)</th><th>D(5),p(5)</th><th>D(6),p(6)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>{1}</td><td><strong>1, 1</strong></td><td>5, 1</td><td>4, 1</td><td>∞</td><td>∞</td></tr>
+            <tr><td>1</td><td>{1, 2}</td><td>—</td><td>4, 2</td><td>4, 1</td><td><strong>2, 2</strong></td><td>∞</td></tr>
+            <tr><td>2</td><td>{1, 2, 5}</td><td>—</td><td><strong>3, 5</strong></td><td>3, 5</td><td>—</td><td>6, 5</td></tr>
+            <tr><td>3</td><td>{1, 2, 5, 3}</td><td>—</td><td>—</td><td><strong>3, 5</strong></td><td>—</td><td>5, 3</td></tr>
+            <tr><td>4</td><td>{1, 2, 5, 3, 4}</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>5, 3</strong></td></tr>
+            <tr><td>5</td><td>{1, 2, 5, 3, 4, 6}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>結果最短路徑</strong>：<code>1→2</code> (cost 1)、<code>1→2→5</code> (cost 2)、<code>1→2→5→3</code> (cost 3)、<code>1→2→5→4</code> (cost 3)、<code>1→2→5→3→6</code> (cost 5)。</p>
+      <div class="kw-box"><strong>得分關鍵字</strong>：每步挑最小 <code>D(w)</code>（Step 2 時 3 與 4 平手皆為 3，任選先後結果相同），最後所有路徑皆經由 Node 2！</div>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW5 Q5</span><span class="tag tag-trap">DV 距離向量＋條件討論陷阱題</span></div>
+      <div class="prob-q"><code>x</code> 僅有兩鄰居 <code>w, y</code>，鏈路成本 <code>c(x,w)=2, c(w,y)=2, c(x,y)=5</code>，已知 <code>D<sub>w</sub>(u)=5, D<sub>y</sub>(u)=6</code>，且所有鏈路成本為<strong>嚴格正整數</strong>。(a) 求 <code>x</code> 到 <code>w, y, u</code> 的 DV。(b) 討論 <code>c(x,w)</code> 或 <code>c(x,y)</code> 變化在何種條件下會觸發 <code>x</code> 通知鄰居到 <code>u</code> 的新最短成本？</div>
+      <p><span class="eye">題眼</span>：① <code>D<sub>x</sub>(y)</code> 可繞 <code>w</code> 變 4（不是 5！）；② <code>strictly positive integer</code> 限制 <code>c'(x,y) ≥ 1</code>。</p>
+      <ol>
+        <li><strong>(a) 計算 DV</strong>：
+          <ul>
+            <li><code>D<sub>x</sub>(w) = min(2+0, 5+2) = 2</code></li>
+            <li><code>D<sub>x</sub>(y) = min(2+2, 5+0) = <strong>4</strong></code>（繞 <code>w</code> 比直連 5 短！）</li>
+            <li><code>D<sub>x</sub>(u) = min(2+5, 5+6) = min(7, 11) = <strong>7</strong></code>（經 <code>w</code>）</li>
+          </ul>
+        </li>
+        <li><strong>(b) 觸發條件（唯有 <code>D<sub>x</sub>(u) ≠ 7</code> 才通知）</strong>：
+          <ul>
+            <li><strong>若 <code>c(x,w)</code> 改變</strong>：<strong>任何改變（變大或變小）皆會觸發通知！</strong>變小（變 1）→ <code>D<sub>x</sub>(u)=6</code>；變大（3~5）→ <code>D<sub>x</sub>(u)=c'(x,w)+5 ∈ {8,9,10}</code>；變大（≥6）→ 改走 <code>y</code> 得 <code>D<sub>x</sub>(u)=11</code>。全部 ≠ 7。</li>
+            <li><strong>若 <code>c(x,y)</code> 改變</strong>：要改動 <code>D<sub>x</sub>(u)=7</code> 需滿足 <code>c'(x,y) + 6 &lt; 7 ⇒ c'(x,y) &lt; 1</code>。但因題目規定鏈路成本為<strong>嚴格正整數 (≥ 1)</strong>，即使降到最小 <code>1</code> 也只能得 <code>1+6=7</code>（與原成本相同），變大更不可能。故<strong><code>c(x,y)</code> 怎麼變都不會觸發通知到 <code>u</code> 的新最短路徑！</strong></li>
+          </ul>
+        </li>
+      </ol>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>D<sub>x</sub>=(2, 4, 7)</code>、<code>any change in c(x,w) triggers update</code>、<code>no change in c(x,y) triggers update because c'(x,y) ≥ 1 ⇒ c'(x,y)+6 ≥ 7</code></div>
+    </div>
+
+    <!-- HW6 -->
+    <h2 class="ch-title">Ch 6 代表題（取自 HW6 Q1–Q6）</h2>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW6 Q1 &amp; Q2 &amp; Q3</span><span class="tag tag-must">Link vs TCP・ARP・CSMA 必考觀念</span></div>
+      <ul>
+        <li><strong>HW6 Q1 (Link Reliable vs. TCP)</strong>：<code>If all links provide reliable delivery, is TCP redundant?</code><br>
+        <strong>No（不冗餘）</strong>。原因：① 鏈路層只保單跳傳送無誤，但封包在<strong>路由器 buffer overflow 會丟包</strong>；② 封包可能因動態路由改變而<strong>亂序到達 (out-of-order)</strong>；③ 路由器記憶體錯誤仍可能毀損資料。仍需 TCP 提供 <strong>End-to-End</strong> 可靠、依序交付。</li>
+        <li><strong>HW6 Q2 (ARP Query vs. Response)</strong>：<code>Why broadcast query, unicast response?</code><br>
+        • <strong>Query 用 Broadcast (<code>FF-FF-FF-FF-FF-FF</code>)</strong>：發送端只知目標 IP、不知目標 MAC，必須廣播問全 LAN「誰擁有這個 IP？」。<br>
+        • <strong>Response 用 Unicast (指定來源 MAC)</strong>：因 Query 中已攜帶發送端的 MAC 位址，目標只需單播回覆即可，避免浪費頻寬並打擾 LAN 上其他無關節點。</li>
+        <li><strong>HW6 Q3 (CSMA Collision)</strong>：<code>Why collision still occurs in CSMA?</code><br>
+        因 <strong>Propagation Delay (傳播延遲)</strong>。節點 A 開始傳輸後，訊號需時間才能到達節點 B；在此空窗期內 B 監聽通道仍誤判為空閒 (idle) 而開始傳送，兩訊號在通道中相遇即發生碰撞。</li>
+      </ul>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>Not redundant / router buffer overflow / out-of-order / end-to-end</code>、<code>unknown target MAC → broadcast / sender MAC known → unicast</code>、<code>propagation delay</code></div>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW6 Q4 &amp; Q5</span><span class="tag tag-must">CSMA/CD 機率 + CRC Mod-2 計算</span></div>
+      <ul>
+        <li><strong>HW6 Q4 (CSMA/CD 第 5 次碰撞選 <code>K=4</code> 機率)</strong>：<br>
+        <span class="eye">題眼</span> <code>5th collision → m = 5</code> → 範圍 <code>{0, 1, ..., 2<sup>5</sup> - 1} = {0..31}</code> 共 32 個等機率整數 → <strong><code>P(K=4) = 1/32 = 0.03125</code></strong>。</li>
+        <li><strong>HW6 Q5 (CRC：<code>D = 11010111011</code>, <code>G = 1001</code>)</strong>：<br>
+        <span class="eye">題眼</span> <code>G = 1001</code> (4 bits → <code>r = 3</code>) → 先在 <code>D</code> 後補 3 個 0 得 <code>11010111011000</code>，做 XOR 長除法：
+<pre>G = 1001 | 11010111011000   (D 尾端補 r = 3 個 0)
+           1001             (XOR)
+           ----
+            1000            (拉 0)
+            1001            (XOR)
+            ----
+               1111         (拉 111)
+               1001         (XOR)
+               ----
+                1100        (拉 0)
+                1001        (XOR)
+                ----
+                 1011       (拉 1)
+                 1001       (XOR)
+                 ----
+                   1010     (拉 10)
+                   1001     (XOR)
+                   ----
+                     1100   (拉 00)
+                     1001   (XOR)
+                     ----
+                      101   → R = 101 (3 bits)</pre>
+        <strong>答案</strong>：<code>R = 101</code>；傳送位元串 <code>&lt;D, R&gt; = <strong>11010111011101</strong></code>。</li>
+      </ul>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>K ∈ {0..31}, P = 1/32</code>、<code>append r=3 zeros</code>、<code>mod-2 XOR</code>、<code>R = 101</code>、<code>11010111011101</code></div>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">HW6 Q6</span><span class="tag tag-must">Slotted ALOHA 效率微分推導</span></div>
+      <div class="prob-q">效率 <code>E(p) = Np(1-p)<sup>N-1</sup></code>。(a) 求最大化效率的 <code>p*</code>。(b) 令 <code>N → ∞</code> 求極限效率。</div>
+      <ol>
+        <li><strong>(a) 對 <code>p</code> 微分令等於 0</strong>：<br>
+        <code>dE/dp = N [ (1-p)<sup>N-1</sup> - p(N-1)(1-p)<sup>N-2</sup> ] = N(1-p)<sup>N-2</sup> [ 1 - p - (N-1)p ] = N(1-p)<sup>N-2</sup>(1 - Np) = 0</code><br>
+        因 <code>0 &lt; p &lt; 1</code>，得唯一極大值點 <strong><code>p* = 1/N</code></strong>。</li>
+        <li><strong>(b) 代入取極限</strong>：<br>
+        <code>E(1/N) = N(1/N)(1 - 1/N)<sup>N-1</sup> = (1 - 1/N)<sup>N</sup> / (1 - 1/N)</code><br>
+        當 <code>N → ∞</code>，分子 <code>(1 - 1/N)<sup>N</sup> → 1/e</code>，分母 <code>(1 - 1/N) → 1</code>，故最大效率 <strong><code>1/e ≈ 0.37 (37%)</code></strong>。</li>
+      </ol>
+      <div class="kw-box"><strong>得分關鍵字</strong>：<code>dE/dp = 0</code>、<code>p* = 1/N</code>、<code>(1 - 1/N)<sup>N</sup> / (1 - 1/N) → 1/e ≈ 37%</code></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4 ==================== -->
+  <section id="sec-practice">
+    <h1 class="sec-title">四、自出考前實戰模擬題（6 題） <span class="muted">完全貼合 HW4–HW6 命題風格，點開檢核答案</span></h1>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">模擬題 1｜Ch 4</span><span class="tag tag-must">CIDR 子網切割 + LPM 查表</span></div>
+      <div class="prob-q">
+        (a) 某機構取得位址區塊 <code>198.51.100.0/24</code>，須切出 4 個子網：A 支援 100 台、B 支援 55 台、C 支援 25 台、D 支援 20 台主機，請寫出四個不重疊的 <code>a.b.c.d/x</code> 位址。<br>
+        (b) 若路由器轉送表有四筆規則：<code>198.51.100.0/25 → Port 0</code>、<code>198.51.100.128/26 → Port 1</code>、<code>198.51.100.128/25 → Port 2</code>、<code>otherwise → Port 3</code>。目的 IP 為 <code>198.51.100.150</code> 會從哪個 Port 送出？
+      </div>
+      <details>
+        <summary>查看詳解與給分點</summary>
+        <p><strong>(a)</strong> 由大到小分配：</p>
+        <ul>
+          <li>A (100 台)：<code>2<sup>7</sup> - 2 = 126 ≥ 100</code> → <code>/25</code> → <strong><code>198.51.100.0/25</code></strong> (<code>.0 ~ .127</code>)</li>
+          <li>B (55 台)：<code>2<sup>6</sup> - 2 = 62 ≥ 55</code> → <code>/26</code> → <strong><code>198.51.100.128/26</code></strong> (<code>.128 ~ .191</code>)</li>
+          <li>C (25 台)：<code>2<sup>5</sup> - 2 = 30 ≥ 25</code> → <code>/27</code> → <strong><code>198.51.100.192/27</code></strong> (<code>.192 ~ .223</code>)</li>
+          <li>D (20 台)：<code>2<sup>5</sup> - 2 = 30 ≥ 20</code> → <code>/27</code> → <strong><code>198.51.100.224/27</code></strong> (<code>.224 ~ .255</code>)</li>
+        </ul>
+        <p><strong>(b)</strong> <code>150 = 10010110<sub>2</sub></code>，同時符合 <code>/26</code> (前 2 bits <code>10</code>，範圍 <code>.128~.191</code>) 與 <code>/25</code> (第 1 bit <code>1</code>，範圍 <code>.128~.255</code>)。依 <strong>Longest Prefix Matching</strong>，<code>26 &gt; 25</code>，故由 <strong>Port 1</strong> 送出！</p>
+      </details>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">模擬題 2｜Ch 4</span><span class="tag tag-trap">NAT 封包改寫追蹤 + IPv6 設計</span></div>
+      <div class="prob-q">
+        (a) 內網主機 <code>192.168.1.10</code> 使用 port <code>4200</code> 連線至外部網頁伺服器 <code>140.124.13.8:80</code>。NAT 路由器公網 IP 為 <code>203.66.1.5</code> 並配置外部 port <code>6001</code>。請寫出「去程離開 NAT 前/後」與「回程進入 NAT 前/後」的四組 <code>(Src IP:Port → Dst IP:Port)</code>，並簡述 NAT 為何被批評違反端到端原則。<br>
+        (b) 列舉 IPv6 相較 IPv4 <strong>移除的 3 項標頭功能</strong>，並說明其設計目的。
+      </div>
+      <details>
+        <summary>查看詳解與給分點</summary>
+        <p><strong>(a)</strong></p>
+        <ul>
+          <li>去程（LAN 進 NAT 前）：<code>192.168.1.10:4200 → 140.124.13.8:80</code></li>
+          <li>去程（WAN 離 NAT 後）：<code>203.66.1.5:6001 → 140.124.13.8:80</code>（NAT 記表：<code>203.66.1.5:6001 ↔ 192.168.1.10:4200</code>）</li>
+          <li>回程（WAN 進 NAT 前）：<code>140.124.13.8:80 → 203.66.1.5:6001</code></li>
+          <li>回程（LAN 離 NAT 後）：<code>140.124.13.8:80 → 192.168.1.10:4200</code></li>
+          <li>爭議：路由器屬 Layer-3 設備卻修改 Layer-4 Port 號碼，違反 <strong>end-to-end argument</strong>（網路層不應干預運輸層資訊）。</li>
+        </ul>
+        <p><strong>(b)</strong> 移除 ① <strong>Header Checksum</strong>、② <strong>Fragmentation / Reassembly</strong>、③ <strong>Options</strong>（移至 Next Header）；目的為固定 40-byte 標頭、<strong>大幅加速路由器處理與轉送速度</strong>。</p>
+      </details>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">模擬題 3｜Ch 5</span><span class="tag tag-must">Dijkstra 演算法 + Forwarding Table 建構</span></div>
+      <div class="prob-q">以下列無向加權圖，以 <code>u</code> 為起點執行 Dijkstra 演算法（完整填表），並寫出 <code>u</code> 的 <strong>Forwarding Table</strong>（Destination → Outgoing Link）。</div>
+      <div class="svg-wrap">
+        <svg width="340" height="145" viewBox="0 0 340 145" aria-label="Practice Q3 Graph">
+          <g stroke="#64748b" stroke-width="2" fill="none">
+            <line x1="40" y1="72" x2="115" y2="30"/>
+            <line x1="40" y1="72" x2="115" y2="115"/>
+            <path d="M 40 72 Q 130 68 215 30"/>
+            <line x1="115" y1="30" x2="115" y2="115"/>
+            <line x1="115" y1="30" x2="215" y2="30"/>
+            <line x1="115" y1="115" x2="215" y2="115"/>
+            <line x1="215" y1="30" x2="215" y2="115"/>
+            <line x1="215" y1="30" x2="295" y2="72"/>
+            <line x1="215" y1="115" x2="295" y2="72"/>
+          </g>
+          <g font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">
+            <text x="72" y="44">2</text>
+            <text x="72" y="106">1</text>
+            <text x="155" y="64">6</text>
+            <text x="103" y="76">2</text>
+            <text x="165" y="23">3</text>
+            <text x="165" y="130">4</text>
+            <text x="227" y="76">1</text>
+            <text x="260" y="44">5</text>
+            <text x="260" y="106">2</text>
+          </g>
+          <g stroke="#2563eb" stroke-width="2" fill="#eff6ff">
+            <circle cx="40" cy="72" r="15"/><circle cx="115" cy="30" r="15"/><circle cx="215" cy="30" r="15"/>
+            <circle cx="115" cy="115" r="15"/><circle cx="215" cy="115" r="15"/><circle cx="295" cy="72" r="15"/>
+          </g>
+          <g font-size="13" font-weight="800" fill="#1e293b" text-anchor="middle" dominant-baseline="central">
+            <text x="40" y="72">u</text><text x="115" y="30">v</text><text x="215" y="30">w</text>
+            <text x="115" y="115">x</text><text x="215" y="115">y</text><text x="295" y="72">z</text>
+          </g>
+        </svg>
+      </div>
+      <details>
+        <summary>查看詳解與給分點</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>N'</th><th>D(v),p(v)</th><th>D(w),p(w)</th><th>D(x),p(x)</th><th>D(y),p(y)</th><th>D(z),p(z)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>u</td><td>2, u</td><td>6, u</td><td><strong>1, u</strong></td><td>∞</td><td>∞</td></tr>
+              <tr><td>1</td><td>ux</td><td><strong>2, u</strong></td><td>6, u</td><td>—</td><td>5, x</td><td>∞</td></tr>
+              <tr><td>2</td><td>uxv</td><td>—</td><td><strong>5, v</strong></td><td>—</td><td>5, x</td><td>∞</td></tr>
+              <tr><td>3</td><td>uxvw</td><td>—</td><td>—</td><td>—</td><td><strong>5, x</strong></td><td>10, w</td></tr>
+              <tr><td>4</td><td>uxvwy</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>7, y</strong></td></tr>
+              <tr><td>5</td><td>uxvwyz</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>u 的 Forwarding Table</strong>（往回追第一跳！）：<code>v → (u,v)</code>、<code>w → (u,v)</code>（路徑 u→v→w, cost 5）、<code>x → (u,x)</code>、<code>y → (u,x)</code>（路徑 u→x→y, cost 5）、<code>z → (u,x)</code>（路徑 u→x→y→z, cost 7）。註：Step 2 時 w 與 y 平手皆為 5，任選先後結果一致。</p>
+      </details>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">模擬題 4｜Ch 5</span><span class="tag tag-trap">DV Count-to-Infinity + BGP Hot Potato</span></div>
+      <div class="prob-q">
+        (a) 三節點三角形網路 <code>x–y–z</code>，初始成本 <code>c(x,y)=3, c(y,z)=1, c(x,z)=30</code>，收斂後 <code>D<sub>y</sub>(x)=3</code>、<code>D<sub>z</sub>(x)=4</code> (經 <code>y</code>)。今 <code>c(x,y)</code> 突增為 <code>50</code>，請追蹤 <code>y</code> 與 <code>z</code> 之間前 4 次 DV 交換如何發生 Count-to-Infinity，並說明最後收斂值為何？<br>
+        (b) AS2 內部路由器 <code>2d</code> 透過 iBGP 得知可經由兩個邊界路由器到外部前綴 <code>X</code>：經 <code>2a</code> 的 AS-PATH 為 <code>(AS1, AS4, AS3, X)</code>、內部 OSPF 成本為 <code>15</code>；經 <code>2c</code> 的 AS-PATH 為 <code>(AS3, X)</code>、內部 OSPF 成本為 <code>40</code>。依 <strong>Hot Potato Routing</strong>，<code>2d</code> 會選哪個 gateway？為何？
+      </div>
+      <details>
+        <summary>查看詳解與給分點</summary>
+        <p><strong>(a)</strong></p>
+        <ul>
+          <li>t=0（<code>y</code> 偵測 <code>c(x,y)=50</code>）：<code>D<sub>y</sub>(x) = min(50, c(y,z)+D<sub>z</sub>(x)) = min(50, 1+4) = <strong>5</strong></code>（經 <code>z</code>），通知 <code>z</code>。</li>
+          <li>t=1（<code>z</code> 收到 <code>D<sub>y</sub>(x)=5</code>）：<code>D<sub>z</sub>(x) = min(30, 1+5) = <strong>6</strong></code>（經 <code>y</code>），通知 <code>y</code>。</li>
+          <li>t=2（<code>y</code> 收到 <code>D<sub>z</sub>(x)=6</code>）：<code>D<sub>y</sub>(x) = min(50, 1+6) = <strong>7</strong></code>（經 <code>z</code>），通知 <code>z</code>。</li>
+          <li>t=3（<code>z</code> 收到 <code>D<sub>y</sub>(x)=7</code>）：<code>D<sub>z</sub>(x) = min(30, 1+7) = <strong>8</strong></code>（經 <code>y</code>），通知 <code>y</code>。</li>
+          <li>反覆互相加 1 形成路由迴圈（Bad news travels slow），直到 <code>D<sub>z</sub>(x)</code> 算到 <code>min(30, 1+29)=30</code> 改走直連 <code>(z,x)</code>，最終收斂於 <strong><code>D<sub>z</sub>(x)=30</code>、<code>D<sub>y</sub>(x)=31</code></strong>。</li>
+        </ul>
+        <p><strong>(b)</strong> 選 <strong><code>2a</code></strong>。Hot Potato Routing 只比較 <strong>Intra-AS (OSPF) 到 gateway 的內部成本</strong>（<code>15 &lt; 40</code>），盡快把封包丟出自家 AS，不管後續跨了 3 個 AS 還是 1 個 AS！</p>
+      </details>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">模擬題 5｜Ch 6</span><span class="tag tag-must">CRC 編碼驗錯 + CSMA/CD 等待時間</span></div>
+      <div class="prob-q">
+        (a) 已知 <code>D = 1010110</code>、<code>G = 1011</code>，求 <code>R</code> 與傳送位元串 <code>&lt;D, R&gt;</code>；若傳送時<strong>由右數來第 2 個 bit 翻轉</strong>，驗證接收端除以 <code>G</code> 的餘數是否偵測出錯誤。<br>
+        (b) 在 <strong>100 Mbps</strong> Ethernet 中，某 NIC 在第 <strong>4</strong> 次碰撞後，選到 <code>K = 6</code> 的機率為何？實際等待時間為幾微秒 (<code>μs</code>)？
+      </div>
+      <details>
+        <summary>查看詳解與給分點</summary>
+        <p><strong>(a)</strong> <code>G=1011</code> (4 bits → <code>r=3</code>)，補 3 個 0 得 <code>1010110000</code>：</p>
+        <ul>
+          <li><code>1010 XOR 1011 = 0001</code> → 拉下 <code>110</code> 得 <code>1110 XOR 1011 = 0101</code> → 拉下 <code>0</code> 得 <code>1010 XOR 1011 = 0001</code> → 再拉最後 <code>00</code> 得 <code>100</code>（不足 4 bits 即停止），故 <strong><code>R = 100</code></strong>，傳送 <strong><code>1010110100</code></strong>。</li>
+          <li>右數第 2 bit 翻轉後收到 <code>1010110110</code>，除以 <code>1011</code> 得餘數 <strong><code>010 ≠ 000</code></strong> → <strong>成功偵測出錯誤！</strong></li>
+        </ul>
+        <p><strong>(b)</strong> 第 4 次碰撞 <code>m=4</code>，<code>K ∈ {0..15}</code> 共 16 個值 → <strong><code>P(K=6) = 1/16 = 0.0625</code></strong>。<br>
+        等待時間 = <code>K × 512 bit times = (6 × 512 bits) / (100 × 10<sup>6</sup> bps) = 3072 / 100 = <strong>30.72 μs</strong></code>。</p>
+      </details>
+    </div>
+
+    <div class="prob-card">
+      <div class="prob-head"><span class="tag tag-ch">模擬題 6｜Ch 6</span><span class="tag tag-must">跨子網 IP/MAC 追蹤 + Switch 自學 + Web 全流程</span></div>
+      <div class="prob-q">
+        (a) 拓樸為 <code>Host A — Switch S1 — Router R — Switch S2 — Host B</code>（A 與 B 不同子網；R 左介面為 <code>IP_R1 / MAC_R1</code>，右介面為 <code>IP_R2 / MAC_R2</code>）。請填入封包在 <strong>鏈路 A→S1→R</strong> 與 <strong>鏈路 R→S2→B</strong> 上的 <code>(Src IP, Dst IP, Src MAC, Dst MAC)</code>；若 S1 的 switch table 原本為空，S1 收到 A 的 frame 後會做哪兩件事？<br>
+        (b) 一台剛連上校園網路的新筆電（無 IP、ARP/DNS cache 皆空），使用者打開瀏覽器輸入 <code>www.ntut.edu.tw</code>，請依先後順序寫出關鍵的 5 個協定階段。
+      </div>
+      <div class="svg-wrap">
+        <svg width="350" height="72" viewBox="0 0 350 72" aria-label="Cross Subnet Diagram">
+          <g stroke="#64748b" stroke-width="2">
+            <line x1="45" y1="32" x2="100" y2="32"/><line x1="140" y1="32" x2="165" y2="32"/>
+            <line x1="205" y1="32" x2="230" y2="32"/><line x1="270" y1="32" x2="305" y2="32"/>
+          </g>
+          <g font-size="11" font-weight="700" text-anchor="middle">
+            <rect x="10" y="16" width="36" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="28" y="36" fill="#1e293b">A</text>
+            <rect x="100" y="18" width="40" height="28" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="120" y="36" fill="#1e293b">S1</text>
+            <circle cx="185" cy="32" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="185" y="36" fill="#1e293b">R</text>
+            <rect x="230" y="18" width="40" height="28" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="250" y="36" fill="#1e293b">S2</text>
+            <rect x="305" y="16" width="36" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="323" y="36" fill="#1e293b">B</text>
+          </g>
+          <g font-size="9.5" fill="#64748b" text-anchor="middle">
+            <text x="155" y="62">R1</text><text x="215" y="62">R2</text>
+          </g>
+        </svg>
+      </div>
+      <details>
+        <summary>查看詳解與給分點</summary>
+        <p><strong>(a)</strong></p>
+        <ul>
+          <li><strong>A → S1 → R</strong>：<code>Src IP = IP_A</code>, <code>Dst IP = IP_B</code>, <code>Src MAC = MAC_A</code>, <code>Dst MAC = MAC_R1</code>（Switch S1 完全不改寫 IP/MAC）。</li>
+          <li><strong>R → S2 → B</strong>：<code>Src IP = IP_A</code>, <code>Dst IP = IP_B</code>（IP 不變！）, <code>Src MAC = MAC_R2</code>, <code>Dst MAC = MAC_B</code>（MAC 換新！）。</li>
+          <li><strong>S1 兩件事</strong>：① <strong>Self-learning</strong>：記錄 <code>(MAC_A, A 連入埠, TTL)</code>；② 查無 <code>MAC_R1</code>，執行 <strong>Flood</strong>（往除進入埠外的所有埠轉送）。</li>
+        </ul>
+        <p><strong>(b)</strong> <strong>① DHCP</strong>（拿 IP/遮罩/1st-hop Router IP/DNS IP）→ <strong>② ARP</strong>（廣播取得 1st-hop Router MAC）→ <strong>③ DNS</strong>（經 UDP 查詢 <code>www.ntut.edu.tw</code> 的 IP）→ <strong>④ TCP 3-way handshake</strong>（SYN / SYNACK / ACK 建立連線）→ <strong>⑤ HTTP</strong>（送出 GET Request 並接收網頁 Reply）。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5 ==================== -->
+  <section id="sec-10min">
+    <h1 class="sec-title">五、考前 10 分鐘速記清單 <span class="muted">寫出來就拿分的硬數字・公式・關鍵字</span></h1>
+    <div class="cram-box">
+      <div class="cram-grid">
+        <div class="cram-item">
+          <h4>1. 必背硬數字</h4>
+          <ul>
+            <li>IPv4 標頭（無 options）：<strong>20 bytes</strong>（TCP+IP = <strong>40B</strong>）</li>
+            <li>IPv6 標頭：固定 <strong>40 bytes</strong>、位址 <strong>128 bits</strong></li>
+            <li>MAC 位址：<strong>48 bits (6B)</strong>；廣播 <code>FF-FF-FF-FF-FF-FF</code></li>
+            <li>Ethernet Preamble：<strong>8B</strong>（<code>7×10101010 + 10101011</code>）</li>
+            <li>802.1Q VLAN Tag：<strong>4B</strong>（TPID <code>81-00</code> + <strong>12-bit VLAN ID</strong>）</li>
+            <li>ARP table TTL：約 <strong>20 min</strong>；DHCP Ports：<strong>UDP 67/68</strong></li>
+          </ul>
+        </div>
+        <div class="cram-item">
+          <h4>2. 必背公式</h4>
+          <ul>
+            <li>Router Buffer：<code>RTT·C</code>；多流 <code>RTT·C / √N</code></li>
+            <li>WFQ 頻寬比例：<code>w<sub>i</sub> / Σw<sub>j</sub></code></li>
+            <li>CIDR 可用主機：<code>2<sup>32-x</sup> - 2</code></li>
+            <li>Bellman-Ford：<code>D<sub>x</sub>(y) = min<sub>v</sub>{c(x,v) + D<sub>v</sub>(y)}</code></li>
+            <li>Slotted / Pure ALOHA：<strong><code>1/e ≈ 37%</code></strong> / <strong><code>1/(2e) ≈ 18%</code></strong></li>
+            <li>CSMA/CD 效率：<code>1 / (1 + 5 t<sub>prop</sub>/t<sub>trans</sub>)</code></li>
+            <li>Backoff：<code>K ∈ {0..2<sup>min(m,10)</sup>-1}</code>，等 <code>K·512 bit times</code></li>
+            <li>CRC：<code>D·2<sup>r</sup> XOR R = nG</code>，偵測 <code>&lt; r+1</code> burst errors</li>
+          </ul>
+        </div>
+        <div class="cram-item">
+          <h4>3. Private IP &amp; ICMP 代碼</h4>
+          <ul>
+            <li>Private IP：<strong><code>10/8</code></strong>、<strong><code>172.16/12</code></strong>、<strong><code>192.168/16</code></strong></li>
+            <li>Ping Request / Reply：<strong><code>8/0</code></strong> 與 <strong><code>0/0</code></strong></li>
+            <li>Traceroute TTL 到期：<strong><code>Type 11, Code 0</code></strong></li>
+            <li>Traceroute 停止條件：<strong><code>Type 3, Code 3</code></strong> (Port unreachable)</li>
+          </ul>
+        </div>
+        <div class="cram-item">
+          <h4>4. 協定層級與傳輸協定</h4>
+          <ul>
+            <li><strong>DHCP</strong>：UDP（DORA 回 4 樣：IP/Mask/Router/DNS）</li>
+            <li><strong>OSPF</strong>：直接跑在 <strong>IP</strong> 上（Flood 全 AS + 認證）</li>
+            <li><strong>BGP</strong>：半永久 <strong>TCP</strong>（eBGP 跨 AS、iBGP 內傳）</li>
+            <li><strong>OpenFlow</strong>：<strong>TCP</strong>（Southbound API）</li>
+            <li><strong>SNMP</strong>：<strong>UDP</strong>（故障時低開銷可報警）</li>
+            <li><strong>NETCONF</strong>：XML RPC over <strong>TLS</strong>（YANG 建模）</li>
+          </ul>
+        </div>
+        <div class="cram-item">
+          <h4>5. 一句話秒殺關鍵字</h4>
+          <ul>
+            <li>IPv6 刪 3 樣：<strong>無 Checksum / 無 Fragmentation / 無 Options</strong></li>
+            <li>IPv6 Tunneling：把 <strong>IPv4 隧道當 Link-layer</strong></li>
+            <li>SDN Match+Action：<strong>跨三層欄位 → Forward/Drop/Modify/Controller</strong></li>
+            <li>Hot Potato：<strong>只比內部 OSPF 成本最小</strong>，不管 AS 跳數</li>
+            <li>Switch vs Router：<strong>L2 MAC 自學洪泛不擋廣播</strong> vs <strong>L3 IP 路由表擋廣播</strong></li>
+            <li>Web 5 步：<strong>DHCP → ARP → DNS → TCP 3-way → HTTP</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const themeBtn = document.getElementById('themeBtn');
+const root = document.documentElement;
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  root.dataset.theme = 'dark';
+  themeBtn.textContent = '淺色模式';
+}
+themeBtn.addEventListener('click', () => {
+  const isDark = root.dataset.theme === 'dark';
+  root.dataset.theme = isDark ? 'light' : 'dark';
+  themeBtn.textContent = isDark ? '深色模式' : '淺色模式';
+});
+
+const toggleAllBtn = document.getElementById('toggleAllBtn');
+let allOpen = false;
+toggleAllBtn.addEventListener('click', () => {
+  allOpen = !allOpen;
+  document.querySelectorAll('#sec-practice details').forEach(d => d.open = allOpen);
+  toggleAllBtn.textContent = allOpen ? '收合全部模擬詳解' : '展開全部模擬詳解';
+});
+
+const navLinks = Array.from(document.querySelectorAll('#topNav a'));
+const targets = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = '#' + entry.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-18% 0px -70% 0px' });
+targets.forEach(t => observer.observe(t));
+</script>
+</body>
+</html>
